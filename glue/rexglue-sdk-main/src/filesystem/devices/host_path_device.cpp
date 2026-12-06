@@ -145,9 +145,7 @@ bool HostPathDevice::MergeReadOnlyOverlay(
     if (!directory) {
       const auto extension = data_mods::PathKey(data_mods::Utf8(item.path().extension()));
       if (!std::filesystem::is_regular_file(status) ||
-          (extension != ".dat" && extension != ".xml" && extension != ".ide" &&
-           extension != ".ipl" && extension != ".txt" && extension != ".meta" &&
-           extension != ".gxt")) return false;
+          !data_mods::IsSupportedLooseExtension(extension)) return false;
       const auto size = item.file_size();
       if (files >= data_mods::kMaxFiles || size > data_mods::kMaxBytes - bytes) return false;
       ++files;

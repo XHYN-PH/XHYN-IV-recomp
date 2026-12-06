@@ -34,6 +34,14 @@ inline std::string PathKey(std::string value) {
   for (char& c : value) if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
   return value;
 }
+inline bool IsBlockedPcPluginExtension(std::string_view ext) {
+  return ext == ".asi" || ext == ".dll" || ext == ".exe" ||
+         ext == ".cs" || ext == ".lua";
+}
+inline bool IsSupportedLooseExtension(std::string_view ext) {
+  return ext == ".dat" || ext == ".xml" || ext == ".ide" || ext == ".ipl" ||
+         ext == ".txt" || ext == ".meta" || ext == ".gxt" || ext == ".xtd";
+}
 inline std::string Trim(std::string value) {
   const auto first = value.find_first_not_of(" \t\r\n\f\v");
   if (first == std::string::npos) return {};
@@ -96,7 +104,7 @@ inline std::string LayoutProblem(std::string_view name,std::string_view path) {
   const auto lower=PathKey(std::string(path)),mod=PathKey(std::string(name));
   const auto slash=lower.find('/');const auto top=lower.substr(0,slash);
   const auto dot=lower.rfind('.');const auto ext=dot==std::string::npos?std::string{}:lower.substr(dot);
-  if(ext==".asi"||ext==".dll"||ext==".exe"||ext==".cs"||ext==".lua")
+  if(IsBlockedPcPluginExtension(ext))
     return "PC plugin or script is unsupported: "+std::string(path)+". Moving it into game/ does not make it compatible.";
   if(mod.find("fusionfix")!=std::string::npos||top=="pc"||top=="plugins")
     return "This appears to be a PC package: "+std::string(path)+". This loader supports loose Xbox 360 data overrides, not PC FusionFix/ASI plugins.";
@@ -123,13 +131,11 @@ inline void Validate(Mod& mod) {
     }
     if (std::filesystem::is_directory(item_status)) continue;
     const auto ext = PathKey(Utf8(item.path().extension()));
-    if(ext==".asi"||ext==".dll"||ext==".exe"||ext==".cs"||ext==".lua"){
+    if(IsBlockedPcPluginExtension(ext)){
       mod.error=LayoutProblem(Utf8(mod.folder.filename()),path);break;
     }
-    if (!std::filesystem::is_regular_file(item_status) ||
-        (ext != ".dat" && ext != ".xml" && ext != ".ide" && ext != ".ipl" &&
-         ext != ".txt" && ext != ".meta" && ext != ".gxt")) {
-      mod.error = "Unsupported overlay file: " + path+". This loader accepts loose Xbox 360 data; packed RPF/model/texture archives are unsupported."; break;
+    if (!std::filesystem::is_regular_file(item_status) || !IsSupportedLooseExtension(ext)) {
+      mod.error = "Unsupported overlay file: " + path+". This loader accepts loose Xbox 360 data and .xtd font/texture archives; packed RPF/model archives are unsupported."; break;
     }
     if (!seen.insert(PathKey(path)).second) { mod.error = "Duplicate path ignoring case: " + path; break; }
     const auto size = item.file_size();

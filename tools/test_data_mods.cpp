@@ -1,6 +1,7 @@
 #include <rex/filesystem/data_mod_policy.h>
 #include <rex/filesystem/devices/host_path_device.h>
 #include <rex/filesystem/devices/host_path_entry.h>
+#include <algorithm>
 #include <cassert>
 #include <filesystem>
 #include <fstream>
@@ -26,14 +27,20 @@ int main(int argc, char** argv) {
   assert(policy::LayoutProblem("common","data").find("game/common/data/handling.dat")!=std::string::npos);
   assert(policy::LayoutProblem("update","plugins").find("PC package")!=std::string::npos);
   assert(policy::LayoutProblem("plugins","root.asi").find("PC plugin")!=std::string::npos);
+  for (const auto* extension : {".dll", ".asi", ".exe"})
+    assert(policy::IsBlockedPcPluginExtension(extension));
+  assert(policy::IsSupportedLooseExtension(".xtd"));
   assert(argc > 1);
   const fs::path root = argv[1];
   fs::remove_all(root); fs::create_directories(root);
   const auto mods = root / "mods";
   Put(mods / "A/game/common/handling.dat", "A");
+  Put(mods / "A/game/common/data/fonts.xtd", "font and texture archive");
   Put(mods / "B/game/common/handling.dat", "B");
   Put(mods / "B/xhyn-mod.cfg", "enabled=false\npriority=10\n");
   Put(mods / "Bad/game/plugin.asi", "bad");
+  Put(mods / "BadDll/game/plugin.dll", "bad");
+  Put(mods / "BadExe/game/plugin.exe", "bad");
   Put(mods / "Config/game/test.dat", "valid"); Put(mods / "Config/xhyn-mod.cfg", "priority=oops\n");
   Put(mods / "Duplicate/game/same.dat", "one"); Put(mods / "Duplicate/game/SAME.dat", "two");
   fs::create_directory_symlink(mods / "A", mods / "Link");
@@ -43,8 +50,14 @@ int main(int argc, char** argv) {
     if (!mod.error.empty()) ++rejected;
     else if (mod.enabled) ++accepted;
   }
-  assert(accepted == 1 && rejected == 4);
+  assert(accepted == 1 && rejected == 6);
   assert(found.back().folder.filename() == "B" && !found.back().enabled);
+  const auto accepted_mod = std::find_if(found.begin(), found.end(), [](const auto& mod) {
+    return mod.folder.filename() == "A";
+  });
+  assert(accepted_mod != found.end() && accepted_mod->error.empty());
+  assert(std::find(accepted_mod->files.begin(), accepted_mod->files.end(),
+                   "game/common/data/fonts.xtd") != accepted_mod->files.end());
   assert(policy::Identity("A") == "41");
   assert(policy::Scan(root / "missing").empty());
 
@@ -55,6 +68,8 @@ int main(int argc, char** argv) {
   HostPathDevice update_device("\\Device\\Update", update, true);
   assert(game_device.Initialize() && update_device.Initialize());
   assert(game_device.AddReadOnlyOverlay(mods / "A/game"));
+  assert(Host(game_device, "common\\data\\fonts.xtd") ==
+         mods / "A/game/common/data/fonts.xtd");
   const auto* previous = game_device.ResolvePath("common\\handling.dat");
   assert(Host(game_device, "common\\handling.dat") == mods / "A/game/common/handling.dat");
 
@@ -62,16 +77,23 @@ int main(int argc, char** argv) {
   Put(overlay / "game/common/handling.dat", "replacement");
   Put(overlay / "game/new/deep/new.dat", "new");
   Put(overlay / "update/common/timecyc.dat", "replacement");
+  Put(overlay / "update/common/data/fonts.xtd", "replacement");
   Put(overlay / "update/common/plugin.asi", "invalid");
+  Put(overlay / "update/common/plugin.dll", "invalid");
+  Put(overlay / "update/common/plugin.exe", "invalid");
   assert(!HostPathDevice::AddReadOnlyOverlays({{&game_device, overlay / "game"}, {&update_device, overlay / "update"}}));
   assert(game_device.ResolvePath("common\\handling.dat") == previous);
   assert(!game_device.ResolvePath("new\\deep\\new.dat"));
   assert(Host(update_device, "common\\timecyc.dat") == update / "common/timecyc.dat");
   fs::remove(overlay / "update/common/plugin.asi");
+  fs::remove(overlay / "update/common/plugin.dll");
+  fs::remove(overlay / "update/common/plugin.exe");
   assert(HostPathDevice::AddReadOnlyOverlays({{&game_device, overlay / "game"}, {&update_device, overlay / "update"}}));
   assert(Host(game_device, "common\\handling.dat") == overlay / "game/common/handling.dat");
   assert(Host(game_device, "new\\deep\\new.dat") == overlay / "game/new/deep/new.dat");
   assert(Host(update_device, "common\\timecyc.dat") == overlay / "update/common/timecyc.dat");
+  assert(Host(update_device, "common\\data\\fonts.xtd") ==
+         overlay / "update/common/data/fonts.xtd");
 
   Put(root / "collision/common/handling.dat/child.dat", "bad");
   assert(!game_device.AddReadOnlyOverlay(root / "collision"));

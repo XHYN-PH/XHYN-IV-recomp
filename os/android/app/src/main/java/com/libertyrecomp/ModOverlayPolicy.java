@@ -101,7 +101,7 @@ final class ModOverlayPolicy {
                 if(relative.getNameCount()==1&&ownMetadata(value)&&attrs.isRegularFile())return FileVisitResult.CONTINUE;
                 check(path);
                 if(value.matches("(?i).+\\.(asi|dll|exe|cs|lua)"))throw new IOException("PC plugin or script is unsupported: "+value+". This loader accepts loose Xbox 360 data files only; moving a PC plugin will not make it compatible.");
-                if(!attrs.isRegularFile()||!value.matches("(?i).+\\.(dat|xml|ide|ipl|txt|meta|gxt)"))throw new IOException("Unsupported overlay file: "+value+". Extract compatible loose Xbox 360 data files; RPF/model/texture archives are not supported here.");
+                if(!attrs.isRegularFile()||!value.matches("(?i).+\\.(dat|xml|ide|ipl|txt|meta|gxt|xtd)"))throw new IOException("Unsupported overlay file: "+value+". Extract compatible loose Xbox 360 data files; .xtd font/texture archives are supported, but packed RPF/model archives are not.");
                 if(!seen.add(key(value)))throw new IOException("Duplicate path ignoring case: "+value);
                 if(mod.files.size()>=MAX_FILES||attrs.size()>MAX_BYTES-bytes[0])throw new IOException("Mod exceeds 8192 files or 256 MiB.");
                 bytes[0]+=attrs.size();mod.files.add(value);return FileVisitResult.CONTINUE;
