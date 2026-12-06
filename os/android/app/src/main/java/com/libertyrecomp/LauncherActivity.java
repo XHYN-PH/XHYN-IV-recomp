@@ -246,7 +246,7 @@ public class LauncherActivity extends Activity {
         TextView brand=ModernUi.text(this,"GTA:IV",38,ModernUi.TEXT);brand.setTypeface(Typeface.create("sans-serif-condensed",Typeface.BOLD));block.addView(brand,matchWrap(dp(8)));
         mLaunchSummary=ModernUi.text(this,launchSummary(),12,ModernUi.MUTED);block.addView(mLaunchSummary,matchWrap(dp(7)));
         mStatus=ModernUi.text(this,"Checking game files…",12,ModernUi.MUTED);LinearLayout.LayoutParams statusGap=matchWrap(dp(5));statusGap.bottomMargin=dp(22);block.addView(mStatus,statusGap);
-        mPlay=ModernUi.icon(this,"Play","play",true);mPlay.setTextSize(19);mPlay.setOnClickListener(v->play(false));LinearLayout playRow=new LinearLayout(this);playRow.addView(mPlay,new LinearLayout.LayoutParams(0,dp(50),1));Button overflow=ModernUi.button(this,"⋯",false);overflow.setTextSize(24);overflow.setContentDescription("More actions");LinearLayout.LayoutParams overflowSize=new LinearLayout.LayoutParams(dp(48),dp(50));overflowSize.leftMargin=dp(8);playRow.addView(overflow,overflowSize);overflow.setOnClickListener(v->showLogs());block.addView(playRow);
+        mPlay=ModernUi.icon(this,"Play","play",true);mPlay.setTextSize(19);mPlay.setOnClickListener(v->play(false));LinearLayout playRow=new LinearLayout(this);playRow.addView(mPlay,new LinearLayout.LayoutParams(0,dp(50),1));Button overflow=ModernUi.button(this,"⋯",false);overflow.setTextSize(24);overflow.setContentDescription(UiText.translate(this,"More actions"));LinearLayout.LayoutParams overflowSize=new LinearLayout.LayoutParams(dp(48),dp(50));overflowSize.setMarginStart(dp(8));playRow.addView(overflow,overflowSize);overflow.setOnClickListener(v->showLogs());block.addView(playRow);
         LinearLayout actions=new LinearLayout(this);actions.setOrientation(LinearLayout.VERTICAL);
         launcherAction(actions,"Settings","settings",this::showSettings);launcherAction(actions,"Game files","folder",this::showFilesPanel);
         launcherAction(actions,"Touch controls","touch",this::showTouchSettings);launcherAction(actions,"Drivers","driver",this::showDriverPanel);
@@ -257,8 +257,8 @@ public class LauncherActivity extends Activity {
             LinearLayout achievements=ModernUi.panel(this);achievements.setBackground(ModernUi.surface(this,0xc4181a1c,12));
             achievements.addView(ModernUi.text(this,"ACHIEVEMENTS",11,ModernUi.ACCENT));mAchievementSummary=ModernUi.text(this,"Prepare the installed game’s achievement list",14,ModernUi.TEXT);mAchievementSummary.setPadding(0,dp(6),0,dp(6));achievements.addView(mAchievementSummary);
             Button browse=ModernUi.icon(this,"View achievements","trophy",false);browse.setOnClickListener(v->showAchievements());achievements.addView(browse,new LinearLayout.LayoutParams(-1,dp(38)));
-            android.widget.FrameLayout.LayoutParams card=new android.widget.FrameLayout.LayoutParams(dp(235),-2,Gravity.RIGHT|Gravity.BOTTOM);canvas.addView(achievements,card);
-            footer.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{android.widget.FrameLayout.LayoutParams p=(android.widget.FrameLayout.LayoutParams)achievements.getLayoutParams();int margin=canvas.getHeight()-root.getTop()-footer.getTop()+dp(8);if(p.bottomMargin!=margin||p.rightMargin!=root.getPaddingRight()){p.setMargins(0,0,root.getPaddingRight(),margin);achievements.setLayoutParams(p);}});
+            android.widget.FrameLayout.LayoutParams card=new android.widget.FrameLayout.LayoutParams(dp(235),-2,Gravity.END|Gravity.BOTTOM);canvas.addView(achievements,card);
+            footer.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{android.widget.FrameLayout.LayoutParams p=(android.widget.FrameLayout.LayoutParams)achievements.getLayoutParams();int margin=canvas.getHeight()-root.getTop()-footer.getTop()+dp(8);if(p.bottomMargin!=margin||p.getMarginEnd()!=root.getPaddingEnd()){p.setMarginEnd(root.getPaddingEnd());p.bottomMargin=margin;achievements.setLayoutParams(p);}});
             ModernUi.enter(this,achievements,0);
         }
         footer.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->artwork.setNavigationTop(root.getTop()+footer.getTop()));
@@ -272,8 +272,8 @@ public class LauncherActivity extends Activity {
     private void launcherAction(LinearLayout grid,String label,String icon,Runnable action){
         LinearLayout row=grid.getChildCount()>0?(LinearLayout)grid.getChildAt(grid.getChildCount()-1):null;
         if(row==null||row.getChildCount()==2){row=new LinearLayout(this);row.setBaselineAligned(false);grid.addView(row,new LinearLayout.LayoutParams(-1,-2));}
-        Button button=ModernUi.icon(this,label,icon,false);button.setGravity(Gravity.CENTER_VERTICAL|Gravity.LEFT);button.setOnClickListener(v->action.run());
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(40),1);lp.topMargin=dp(6);if(row.getChildCount()>0)lp.leftMargin=dp(8);row.addView(button,lp);
+        Button button=ModernUi.icon(this,label,icon,false);button.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);button.setOnClickListener(v->action.run());
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(40),1);lp.topMargin=dp(6);if(row.getChildCount()>0)lp.setMarginStart(dp(8));row.addView(button,lp);
     }
     private void buildSecondaryPanels() {
         LinearLayout drivers=new LinearLayout(this);drivers.setOrientation(LinearLayout.VERTICAL);
@@ -1307,7 +1307,7 @@ public class LauncherActivity extends Activity {
     }
 
     private void toast(String message) {
-        android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show();
+        UiText.toast(this,message,android.widget.Toast.LENGTH_LONG);
     }
 
     @SuppressWarnings("deprecation")
@@ -1322,7 +1322,11 @@ public class LauncherActivity extends Activity {
     }
 
     private TextView text(String value, int sp, int colorRes) {
-        TextView view = new TextView(this);
+        TextView view = new TextView(this) {
+            @Override public void setText(CharSequence text,BufferType type) {
+                super.setText(UiText.translate(LauncherActivity.this,text==null?null:text.toString()),type);
+            }
+        };
         view.setText(value);
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         view.setTextColor(color(colorRes));

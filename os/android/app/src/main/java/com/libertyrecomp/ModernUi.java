@@ -62,7 +62,7 @@ final class ModernUi {
         states.addState(new int[]{android.R.attr.state_focused},focus);states.addState(new int[]{},surface(a,color,10));view.setBackground(states);view.setFocusable(true);
     }
     static GradientDrawable surface(Activity a,int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(a,radius));return d;}
-    static TextView text(Activity a,String value,int size,int color){TextView t=new TextView(a);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif-condensed",Typeface.NORMAL));return t;}
+    static TextView text(Activity a,String value,int size,int color){TextView t=new TextView(a){@Override public void setText(CharSequence text,BufferType type){super.setText(UiText.translate(a,text==null?null:text.toString()),type);}};t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif-condensed",Typeface.NORMAL));return t;}
     static boolean motion(android.content.Context a){return ValueAnimator.areAnimatorsEnabled()&&!UiPreferences.get(a,"reduce_motion");}
     static void enter(Activity a,View view,int delay){
         view.animate().cancel();view.setTranslationX(0);view.setTranslationY(0);
@@ -85,22 +85,23 @@ final class ModernUi {
                 if(getWindowToken()!=null){setScaleX(1);setScaleY(1);}
             }
             @Override protected void onDetachedFromWindow(){animate().cancel();super.onDetachedFromWindow();}
+            @Override public void setText(CharSequence text,TextView.BufferType type){super.setText(UiText.translate(a,text==null?null:text.toString()),type);}
         };b.setText(title);b.setFocusable(true);b.setAllCaps(false);b.setTextSize(14);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
         b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(0);b.setMinimumHeight(0);b.setIncludeFontPadding(false);b.setGravity(Gravity.CENTER);b.setSingleLine(true);b.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_focused},new int[]{android.R.attr.state_pressed},new int[]{}},new int[]{MUTED,BG,BG,primary?BG:TEXT}));
         StateListDrawable states=new StateListDrawable();states.addState(new int[]{android.R.attr.state_pressed},surface(a,ACCENT,10));states.addState(new int[]{android.R.attr.state_focused},surface(a,ACCENT,10));states.addState(new int[]{},surface(a,primary?TEXT:0xff242424,10));
         states.setEnterFadeDuration(motion(a)?80:0);states.setExitFadeDuration(motion(a)?100:0);
-        b.setTooltipText(title);b.setBackgroundTintList(null);b.setBackground(states);b.setStateListAnimator(null);b.setElevation(0);b.setPadding(dp(a,12),dp(a,4),dp(a,12),dp(a,4));return b;
+        b.setTooltipText(UiText.translate(a,title));b.setBackgroundTintList(null);b.setBackground(states);b.setStateListAnimator(null);b.setElevation(0);b.setPadding(dp(a,12),dp(a,4),dp(a,12),dp(a,4));return b;
     }
     static void selected(Button button,boolean selected){button.setSelected(selected);button.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_focused},new int[]{android.R.attr.state_pressed},new int[]{}},new int[]{MUTED,BG,BG,selected?ACCENT:TEXT}));}
     static Button icon(Activity a,String title,String glyph,boolean primary){Button b=button(a,title,primary);UiIcon icon=new UiIcon(glyph,primary?BG:TEXT);int size=dp(a,19);icon.setBounds(0,0,size,size);b.setCompoundDrawables(icon,null,null,null);b.setCompoundDrawablePadding(dp(a,9));return b;}
-    static Button iconButton(Activity a,String glyph,String description){Button b=button(a,"",false);UiIcon icon=new UiIcon(glyph,TEXT);int size=dp(a,20);icon.setBounds(0,0,size,size);b.setCompoundDrawables(null,null,null,null);b.setBackground(new android.graphics.drawable.LayerDrawable(new Drawable[]{b.getBackground(),icon}));android.graphics.drawable.LayerDrawable layer=(android.graphics.drawable.LayerDrawable)b.getBackground();layer.setLayerGravity(1,Gravity.CENTER);layer.setLayerSize(1,size,size);b.setContentDescription(description);b.setTooltipText(description);return b;}
+    static Button iconButton(Activity a,String glyph,String description){Button b=button(a,"",false);UiIcon icon=new UiIcon(glyph,TEXT);int size=dp(a,20);icon.setBounds(0,0,size,size);b.setCompoundDrawables(null,null,null,null);b.setBackground(new android.graphics.drawable.LayerDrawable(new Drawable[]{b.getBackground(),icon}));android.graphics.drawable.LayerDrawable layer=(android.graphics.drawable.LayerDrawable)b.getBackground();layer.setLayerGravity(1,Gravity.CENTER);layer.setLayerSize(1,size,size);description=UiText.translate(a,description);b.setContentDescription(description);b.setTooltipText(description);return b;}
     static void action(Activity a,LinearLayout panel,String title,Runnable run){Button b=button(a,title,false);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(a,42));lp.topMargin=dp(a,6);panel.addView(b,lp);b.setOnClickListener(v->run.run());}
     static Button gridAction(Activity a,LinearLayout grid,String title,Runnable run){
         View last=grid.getChildCount()==0?null:grid.getChildAt(grid.getChildCount()-1);
         LinearLayout row=last instanceof LinearLayout&&"action-row".equals(last.getTag())?(LinearLayout)last:null;
         if(row==null||row.getChildCount()==2){row=new LinearLayout(a);row.setTag("action-row");row.setGravity(Gravity.CENTER_VERTICAL);grid.addView(row,new LinearLayout.LayoutParams(-1,-2));}
-        Button b=button(a,title,false);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(a,42),1);lp.topMargin=dp(a,8);if(row.getChildCount()>0)lp.leftMargin=dp(a,8);row.addView(b,lp);b.setOnClickListener(v->run.run());return b;
+        Button b=button(a,title,false);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(a,42),1);lp.topMargin=dp(a,8);if(row.getChildCount()>0)lp.setMarginStart(dp(a,8));row.addView(b,lp);b.setOnClickListener(v->run.run());return b;
     }
     static AlertDialog dialog(Activity a,String title,View body){
         return dialog(a,title,body,null,null);
@@ -113,7 +114,7 @@ final class ModernUi {
         LinearLayout panel=panel(a),header=new LinearLayout(a);header.setGravity(Gravity.CENTER_VERTICAL);
         TextView h=text(a,title,17,TEXT);h.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));header.addView(h,new LinearLayout.LayoutParams(0,-2,1));
         boolean iconBack=backLabel==null||backLabel.equals("Back");Button back=iconBack?iconButton(a,"back","Back"):button(a,backLabel,false);header.addView(back,new LinearLayout.LayoutParams(iconBack?dp(a,42):-2,dp(a,42)));panel.addView(header);
-        if(actionLabel!=null){Button save=button(a,actionLabel,true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(a,42));lp.leftMargin=dp(a,8);header.addView(save,lp);save.setOnClickListener(v->{if(action!=null)action.run();});}
+        if(actionLabel!=null){Button save=button(a,actionLabel,true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(a,42));lp.setMarginStart(dp(a,8));header.addView(save,lp);save.setOnClickListener(v->{if(action!=null)action.run();});}
         ScrollView scroll=scroll(a,112);scroll.addView(body);
         LinearLayout.LayoutParams content=new LinearLayout.LayoutParams(-1,-2);content.topMargin=dp(a,8);panel.addView(scroll,content);
         AlertDialog d=navigable(a,null);d.setView(panel,0,0,0,0);back.setOnClickListener(v->d.onBackPressed());
@@ -132,7 +133,7 @@ final class ModernUi {
         heading.setTypeface(Typeface.create("sans-serif-condensed",Typeface.BOLD));
         header.addView(heading,new LinearLayout.LayoutParams(0,-2,1));
         Button back=iconButton(a,"back","Back");header.addView(back,new LinearLayout.LayoutParams(dp(a,42),dp(a,42)));
-        if(actionLabel!=null){Button save=button(a,actionLabel,true);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,dp(a,36));p.leftMargin=dp(a,8);header.addView(save,p);save.setOnClickListener(v->action.run());}
+        if(actionLabel!=null){Button save=button(a,actionLabel,true);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,dp(a,36));p.setMarginStart(dp(a,8));header.addView(save,p);save.setOnClickListener(v->action.run());}
         panel.setPadding(dp(a,12),dp(a,12),dp(a,12),dp(a,12));panel.addView(header);LinearLayout.LayoutParams content=new LinearLayout.LayoutParams(-1,0,1);content.topMargin=dp(a,8);panel.addView(body,content);
         AlertDialog d=navigable(a,close);
         d.setView(panel,0,0,0,0);
@@ -155,8 +156,14 @@ final class ModernUi {
     /** Keep confirmation and input dialogs navigable with the same controller rules. */
     static AlertDialog.Builder builder(Activity a){return new AlertDialog.Builder(a){
         private CharSequence heading;
-        @Override public AlertDialog.Builder setTitle(CharSequence title){heading=title;return super.setTitle(title);}
+        @Override public AlertDialog.Builder setTitle(CharSequence title){heading=UiText.translate(a,title==null?null:title.toString());return super.setTitle(heading);}
         @Override public AlertDialog.Builder setTitle(int title){return setTitle(a.getText(title));}
+        @Override public AlertDialog.Builder setMessage(CharSequence message){return super.setMessage(UiText.translate(a,message==null?null:message.toString()));}
+        @Override public AlertDialog.Builder setPositiveButton(CharSequence text,OnClickListener listener){return super.setPositiveButton(UiText.translate(a,text==null?null:text.toString()),listener);}
+        @Override public AlertDialog.Builder setNegativeButton(CharSequence text,OnClickListener listener){return super.setNegativeButton(UiText.translate(a,text==null?null:text.toString()),listener);}
+        @Override public AlertDialog.Builder setNeutralButton(CharSequence text,OnClickListener listener){return super.setNeutralButton(UiText.translate(a,text==null?null:text.toString()),listener);}
+        @Override public AlertDialog.Builder setItems(CharSequence[] items,android.content.DialogInterface.OnClickListener listener){CharSequence[] translated=new CharSequence[items.length];for(int i=0;i<items.length;i++)translated[i]=UiText.translate(a,items[i].toString());return super.setItems(translated,listener);}
+        @Override public AlertDialog.Builder setItems(String[] items,android.content.DialogInterface.OnClickListener listener){CharSequence[] translated=new CharSequence[items.length];for(int i=0;i<items.length;i++)translated[i]=UiText.translate(a,items[i]);return super.setItems(translated,listener);}
         @Override public AlertDialog create(){
             if(heading!=null){TextView title=text(a,heading.toString(),17,TEXT);title.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));title.setPadding(dp(a,18),dp(a,14),dp(a,18),dp(a,4));setCustomTitle(title);}
             AlertDialog dialog=super.create();if(heading!=null)dialog.setTitle(heading);ControllerNavigation navigation=new ControllerNavigation();

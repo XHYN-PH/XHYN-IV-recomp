@@ -10,9 +10,9 @@ final class OverlayPreview extends View {
     private final Activity activity;private final Map<String,String> draft;
     private final RectF box=new RectF();private float previewScale=1,originX,originY,offsetX,offsetY;private boolean dragging;
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
-    OverlayPreview(Activity activity,Map<String,String> draft){super(activity);this.activity=activity;this.draft=draft;setContentDescription("Performance overlay position preview with sample values");}
+    OverlayPreview(Activity activity,Map<String,String> draft){super(activity);this.activity=activity;this.draft=draft;setContentDescription(UiText.translate(activity,"Performance overlay position preview with sample values"));}
     private float number(String key,float fallback){try{float value=Float.parseFloat(draft.get(key));return Float.isFinite(value)?value:fallback;}catch(Exception error){return fallback;}}
-    private Runnable changed;void editable(Runnable changed){this.changed=changed;setFocusable(true);setContentDescription("Overlay preview. Drag the sample or use direction buttons to position it.");}
+    private Runnable changed;void editable(Runnable changed){this.changed=changed;setFocusable(true);setContentDescription(UiText.translate(activity,"Overlay preview. Drag the sample or use direction buttons to position it."));}
     @Override public boolean onTouchEvent(MotionEvent e){
         if(changed==null)return super.onTouchEvent(e);
         float x=(e.getX()-originX)/previewScale,y=(e.getY()-originY)/previewScale;

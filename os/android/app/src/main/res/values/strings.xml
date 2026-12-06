@@ -1,4 +1,924 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">GTA:IV</string>
+    <string-array name="launcher_english">
+        <item>LIBERTY CITY IS WAITING</item>
+        <item>GTA:IV</item>
+        <item>Checking game files…</item>
+        <item>More actions</item>
+        <item>Play</item>
+        <item>Settings</item>
+        <item>Game files</item>
+        <item>Touch controls</item>
+        <item>Drivers</item>
+        <item>Achievements</item>
+        <item>Prepare the installed game’s achievement list</item>
+        <item>View achievements</item>
+        <item>Graphics driver</item>
+        <item>Game files &amp; saves</item>
+        <item>Applies next time you play.</item>
+        <item>Import driver ZIP</item>
+        <item>Advanced Turnip options</item>
+        <item>Check game files</item>
+        <item>Save data</item>
+        <item>Game file location</item>
+        <item>Data-file mods</item>
+        <item>Search all settings</item>
+        <item>SETTING DETAILS</item>
+        <item>Select a label or focus an option to read its purpose, performance effects, and when it applies.</item>
+        <item>No unsaved changes</item>
+        <item>Reset</item>
+        <item>Discard</item>
+        <item>Save</item>
+        <item>Cancel</item>
+        <item>Apply</item>
+        <item>Close</item>
+        <item>Back</item>
+        <item>Keep editing</item>
+        <item>Unsaved settings</item>
+        <item>Save your changes before leaving?</item>
+        <item>Save your changes before opening Logs?</item>
+        <item>Video</item>
+        <item>Graphics</item>
+        <item>Performance</item>
+        <item>Controller</item>
+        <item>Overlay</item>
+        <item>Audio</item>
+        <item>Output resolution</item>
+        <item>Upscaler</item>
+        <item>FSR quality</item>
+        <item>FSR softness</item>
+        <item>Anti-aliasing</item>
+        <item>SMAA quality</item>
+        <item>VSync</item>
+        <item>Frame limit</item>
+        <item>Adaptive draw distance</item>
+        <item>Draw distance</item>
+        <item>Shadow detail</item>
+        <item>Shadow distance</item>
+        <item>Sun shadows</item>
+        <item>Reflection resolution</item>
+        <item>Water reflection resolution</item>
+        <item>Mirror reflection resolution</item>
+        <item>Reflection anti-aliasing</item>
+        <item>Reflection distance</item>
+        <item>Water updates</item>
+        <item>Other reflection updates</item>
+        <item>Film grain (TLAD)</item>
+        <item>Output dithering</item>
+        <item>Motion blur</item>
+        <item>Queued frames</item>
+        <item>Graphics shader workers</item>
+        <item>Preparation time limit</item>
+        <item>Longer texture reuse</item>
+        <item>Allow ordinary depth clipping (experimental)</item>
+        <item>Pipeline preparation</item>
+        <item>Pipeline lookahead</item>
+        <item>Converted texture disk cache</item>
+        <item>Left stick deadzone</item>
+        <item>Right stick deadzone</item>
+        <item>Left stick sensitivity</item>
+        <item>Right stick sensitivity</item>
+        <item>Stick response curve</item>
+        <item>Trigger threshold</item>
+        <item>Invert left stick horizontally</item>
+        <item>Invert left stick vertically</item>
+        <item>Invert right stick horizontally</item>
+        <item>Invert right stick vertically</item>
+        <item>Controller vibration</item>
+        <item>Mobile layout switch delay</item>
+        <item>Keyboard and mouse</item>
+        <item>Mouse sensitivity</item>
+        <item>Invert mouse vertically</item>
+        <item>Gyroscope camera</item>
+        <item>Gyro sensitivity</item>
+        <item>Gyro smoothing</item>
+        <item>Invert gyro horizontally</item>
+        <item>Invert gyro vertically</item>
+        <item>Hold-to-lock aim</item>
+        <item>Aim lock hold duration</item>
+        <item>Button circle outline</item>
+        <item>Button animations</item>
+        <item>Phone vibration</item>
+        <item>Camera movement</item>
+        <item>Movement joystick</item>
+        <item>Button size</item>
+        <item>Button opacity</item>
+        <item>Camera control size</item>
+        <item>Camera control opacity</item>
+        <item>Camera sensitivity</item>
+        <item>Controller button labels</item>
+        <item>Action names</item>
+        <item>Movement smoothing</item>
+        <item>Minimap position</item>
+        <item>Minimap vertical offset</item>
+        <item>Performance overlay</item>
+        <item>Overlay position</item>
+        <item>Overlay edge gap</item>
+        <item>Overlay text size</item>
+        <item>Overlay opacity</item>
+        <item>Custom horizontal position</item>
+        <item>Custom vertical position</item>
+        <item>Overlay memory metric</item>
+        <item>Overlay CPU usage</item>
+        <item>Overlay GPU usage</item>
+        <item>Overlay actual resolution</item>
+        <item>Overlay thermal metric</item>
+        <item>Compact overlay</item>
+        <item>Lower display refresh</item>
+        <item>Reduce menu motion</item>
+        <item>Sustained performance</item>
+        <item>Compatibility mode</item>
+        <item>Android performance hints</item>
+        <item>Thermal Guard</item>
+        <item>GPU Turbo</item>
+        <item>Audio dropout protection</item>
+        <item>Mute audio</item>
+        <item>Low-latency audio</item>
+        <item>Active rendering:</item>
+        <item>Edit overlay</item>
+        <item>Balanced settings</item>
+        <item>Test controller</item>
+        <item>Controller presets</item>
+        <item>Linear response</item>
+        <item>Reduce stick drift</item>
+        <item>Restore controller defaults</item>
+        <item>Edit mobile controls</item>
+        <item>restart</item>
+        <item>Active:</item>
+        <item>unsupported</item>
+        <item>On</item>
+        <item>Off</item>
+        <item>Unlimited</item>
+        <item>Half size</item>
+        <item>Quarter size</item>
+        <item>Skip</item>
+        <item>Every frame</item>
+        <item>seconds</item>
+        <item>worker</item>
+        <item>workers</item>
+        <item>FPS</item>
+        <item>Detailed</item>
+        <item>Top left</item>
+        <item>Original position</item>
+        <item>Aim only</item>
+        <item>Gameplay</item>
+        <item>Default:</item>
+        <item>Saved for the next launch. You can quit after saving to apply it.</item>
+        <item>Applies when you save.</item>
+        <item>Active presentation:</item>
+        <item>Enter a valid number.</item>
+        <item>No settings match this search.</item>
+        <item>Graphics compatibility</item>
+        <item>Quit the game before changing driver settings.</item>
+        <item>Select a Turnip driver to edit its options.</item>
+        <item>Rendering policy</item>
+        <item>Driver disk shader cache</item>
+        <item>Driver cache limit</item>
+        <item>Cache storage layout</item>
+        <item>Graphics workers override</item>
+        <item>Launcher default</item>
+        <item>Automatic</item>
+        <item>System memory</item>
+        <item>Tile memory</item>
+        <item>Driver default</item>
+        <item>Database (compact)</item>
+        <item>Individual files</item>
+        <item>Use game setting</item>
+        <item>Applies to the selected Turnip driver on the next launch. Driver shader cache and the game\'s pipeline cache are separate. Extra workers can prepare effects together but use more CPU and heat. Default cache layout keeps the driver\'s choice.</item>
+        <item>Reset driver options</item>
+        <item>Reset driver options?</item>
+        <item>Select defaults for this driver. Save to apply.</item>
+        <item>Unsaved driver options</item>
+        <item>Driver options saved for next launch.</item>
+        <item>Quit to launcher</item>
+        <item>Resume</item>
+        <item>Waiting for gameplay sample</item>
+        <item>Session</item>
+        <item>Diagnostics</item>
+        <item>Details copied.</item>
+        <item>Game installed</item>
+        <item>Game not installed.</item>
+        <item>Install</item>
+        <item>Installing...</item>
+        <item>Installing the game...</item>
+        <item>Keep the app open. This takes several minutes.</item>
+        <item>Checking the sources...</item>
+        <item>Game</item>
+        <item>Checking the installation...</item>
+        <item>Reinstall or add episodes</item>
+        <item>Not selected</item>
+        <item>Choose file...</item>
+        <item>Clear</item>
+        <item>Install episodes</item>
+        <item>Game crashed - a crash report was saved</item>
+        <item>Share report</item>
+        <item>Dismiss</item>
+        <item>Logs</item>
+        <item>Copy details</item>
+        <item>Play with logs</item>
+        <item>Play with detailed diagnostics</item>
+        <item>Delete report</item>
+        <item>Report deleted.</item>
+        <item>Could not read settings:</item>
+        <item>Settings saved.</item>
+        <item>Quit the game before changing data-file mods.</item>
+        <item>Input test</item>
+        <item>Graphics capture</item>
+        <item>Shadow capture</item>
+        <item>Session details</item>
+        <item>No controller connected</item>
+        <item>Graphics:</item>
+        <item>Preparing graphics</item>
+        <item>Ready</item>
+        <item>Work remains</item>
+        <item>Time budget reached</item>
+        <item>Startup wait skipped</item>
+        <item>Skip</item>
+        <item>Context</item>
+        <item>Select control</item>
+        <item>Control</item>
+        <item>Arrange</item>
+        <item>Layout</item>
+        <item>Save layout</item>
+        <item>Hidden in play</item>
+        <item>Grid</item>
+        <item>Snap</item>
+        <item>Guides</item>
+        <item>Undo</item>
+        <item>Redo</item>
+        <item>Export layout</item>
+        <item>Import layout</item>
+        <item>Position &amp; appearance</item>
+        <item>Horizontal offset</item>
+        <item>Vertical offset</item>
+        <item>Scale</item>
+        <item>Opacity (0–1)</item>
+        <item>Selected control</item>
+        <item>Touch controls</item>
+        <item>Position</item>
+        <item>Camera</item>
+        <item>Original</item>
+        <item>Inherit</item>
+        <item>Native</item>
+        <item>Quality</item>
+        <item>Ultra quality</item>
+        <item>Balanced</item>
+        <item>Performance</item>
+        <item>Near</item>
+        <item>Extended</item>
+        <item>Far</item>
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+        <item>Ultra</item>
+        <item>Immediate</item>
+        <item>Vsync</item>
+        <item>Launcher</item>
+        <item>Database</item>
+        <item>Files</item>
+        <item>Default</item>
+        <item>FPS / Details</item>
+        <item>Capture renderer timings</item>
+        <item>Capture shadow issue</item>
+        <item>Input test (30 seconds)</item>
+        <item>Session details</item>
+        <item>Logging this game. Captures are included when complete. Share one ZIP report when ready.</item>
+        <item>Recording is off. Use Play with logs from the launcher to create a shareable report.</item>
+        <item>Move either stick or press a controller button.</item>
+        <item>Raw hardware input · tuning applies in gameplay</item>
+        <item>Waiting for gameplay sample</item>
+        <item>Controller settings</item>
+        <item>Edit Xbox controls</item>
+        <item>Achievements</item>
+        <item>Cheats</item>
+        <item>Share report</item>
+        <item>Details copied.</item>
+        <item>Reset driver options</item>
+        <item>Rendering policy</item>
+        <item>Driver options saved for next launch.</item>
+        <item>Cannot read settings:</item>
+        <item>Cannot open layouts:</item>
+        <item>Layout saved.</item>
+        <item>Imported controls merged. Other controls and contexts are preserved. Save layout to apply.</item>
+        <item>Enter finite numbers in every field.</item>
+        <item>No file picker available.</item>
+        <item>Layout exported.</item>
+        <item>Save your changes before leaving?</item>
+        <item>Reveal secret details</item>
+        <item>All</item>
+        <item>Locked</item>
+        <item>Unlocked</item>
+        <item>Prepare achievements</item>
+        <item>How to add a mod</item>
+        <item>Priority</item>
+        <item>Apply</item>
+        <item>Advanced Turnip</item>
+        <item>Save</item>
+        <item>Discard</item>
+        <item>Quit the game before changing driver settings.</item>
+        <item>Select a Turnip driver to edit its options.</item>
+        <item>Switch mobile / Xbox controls</item>
+        <item>Game menu</item>
+        <item>Quit</item>
+        <item>Controller presets</item>
+        <item>Controller preset</item>
+        <item>Reset this context</item>
+        <item>Mobile layout editor</item>
+        <item>Xbox layout editor</item>
+        <item>Drag controls to move. Tap one to inspect. Drag the header to move this panel.</item>
+        <item>Drag this header to move the editor panel</item>
+        <item>Collapse or expand editor tools</item>
+        <item>Grid:</item>
+        <item>Snap:</item>
+        <item>Touch areas &amp; overlaps</item>
+        <item>Horizontal offset</item>
+        <item>Vertical offset</item>
+        <item>Opacity</item>
+        <item>Graphics preparation</item>
+        <item>Preparing learned graphics for this driver and settings. New scenes can still compile while playing.</item>
+        <item>Preparing graphics</item>
+        <item>Time budget reached</item>
+        <item>Startup wait skipped</item>
+        <item>Work remains</item>
+        <item>Ready</item>
+        <item>Graphics compatibility</item>
+        <item>Requested driver:</item>
+        <item>Loaded selection:</item>
+        <item>Driver note:</item>
+        <item>Actual render device</item>
+        <item>Last actual render device</item>
+        <item>Shader compatibility:</item>
+        <item>Current runtime</item>
+        <item>Available: native scaling, FSR 1.</item>
+        <item>Temporal upscaling / frame generation: unavailable in this build.</item>
+        <item>Custom driver support depends on GPU, kernel and driver compatibility. Turnip requires Adreno; Mali/Immortalis and Xclipse use compatible device drivers.</item>
+        <item>No retained device capability report yet. Play once to collect it.</item>
+        <item>Could not read last launch report.</item>
+        <item>Graphics:</item>
+        <item>Preparing learned graphics for this driver and settings.</item>
+        <item>known shaders visited</item>
+        <item>pipelines ready</item>
+        <item>queued</item>
+        <item>compiling</item>
+        <item>awaiting publication</item>
+        <item>learned recipes pending</item>
+        <item>failed attempts</item>
+        <item>Custom</item>
+        <item>Automatic</item>
+        <item>System</item>
+        <item>Top center</item>
+        <item>Top right</item>
+        <item>Bottom left</item>
+        <item>Bottom center</item>
+        <item>Bottom right</item>
+        <item>Decrease</item>
+        <item>Increase</item>
+        <item>Collapse overlay tools</item>
+        <item>Expand overlay tools</item>
+        <item>Drag to move overlay tools</item>
+        <item>FPS — · waiting</item>
+        <item>Thermal unavailable</item>
+        <item>Normal</item>
+        <item>Light</item>
+        <item>Moderate</item>
+        <item>Severe</item>
+        <item>Critical</item>
+        <item>Emergency</item>
+        <item>Shutdown</item>
+        <item>Controls the existing Lost and Damned grain shader. Other episodes may not contain this effect.</item>
+        <item>Adds subtle noise to reduce color banding at presentation. Off can reveal gradients; it is not a texture-quality setting.</item>
+        <item>Requests the lowest display refresh rate that matches the frame cap evenly, where Android supports it. Can reduce display power use. Off prefers the highest matching rate. The phone may decline a request.</item>
+        <item>Disables menu entrance, press and artwork movement. Android system animation settings are respected too.</item>
+        <item>Asks Android for steadier sustained performance where supported. Disabled on phones that report no support. Applies when a new game process starts.</item>
+        <item>Turns off registered optional speed shortcuts for troubleshooting after restart. This can lower performance.</item>
+        <item>Use the phone gyroscope for camera movement. Aim only activates while aiming; Gameplay stays active during play. Stops in menus, loading screens and the background. Requires a phone gyroscope.</item>
+        <item>Higher values turn the camera farther for the same phone rotation. Start low for small aiming adjustments.</item>
+        <item>Filters small sensor vibrations. Higher values smooth movement but add response delay. Zero responds directly.</item>
+        <item>Reverses horizontal camera movement from the phone gyroscope.</item>
+        <item>Reverses vertical camera movement from the phone gyroscope.</item>
+        <item>Adds an outline around each circular touch button. Icons stay clean; positions and hit areas are unchanged.</item>
+        <item>Gap from the screen edge. Display cutouts are retained; zero reaches the usable top and bottom.</item>
+        <item>Shows publisher FPS and average frame interval while playing. Detailed can also show app CPU, available GPU usage, RAM, heat severity and actual internal/output resolution. These are game publications, not a physical display FPS measurement.</item>
+        <item>Places the performance overlay in a screen corner, inside the safe area. The editor and live overlay share the same bounds; zero edge gap reaches the usable edges.</item>
+        <item>Quick taps aim only while pressed. Hold Aim to keep aiming after release, then tap again to unlock. Leaving gameplay clears the lock.</item>
+        <item>How long to hold the mobile Aim button before it locks. Increase this if ordinary presses lock aim accidentally.</item>
+        <item>Lets Android schedule work against the selected frame target. Device support varies. This is a hint, not a guarantee of faster clocks.</item>
+        <item>When sustained thermal pressure is detected, temporarily reduces draw distance and backs off GPU Turbo. Restores after the phone stays cool. Can trade detail for steadier sustained play.</item>
+        <item>Requests more GPU performance where the device permits it. Can increase heat and power use; Thermal Guard can back it off under pressure.</item>
+        <item>After audio runs out, rebuilds about 11 ms of audio before resuming. Can reduce repeated crackling during brief stalls with a small delay. It cannot recover audio the game never produced.</item>
+        <item>Mutes the game\'s audio output.</item>
+        <item>Uses shorter audio buffering after restart. May increase crackling when the game misses audio deadlines. Leave off when troubleshooting dropouts.</item>
+        <item>Adds a short visual response when a button is pressed. Turning this off removes the animation; input still responds immediately.</item>
+        <item>Uses the phone motor for the game\'s controller rumble. Zero turns it off. Strength control depends on the phone; a connected controller keeps its own vibration.</item>
+        <item>Number of background workers preparing game graphics. One uses less CPU and heat. More can prepare several effects together but may compete with gameplay. Try two before higher values. A driver-specific worker choice takes priority at launch.</item>
+        <item>Enables physical keyboard and mouse gameplay input. Mobile controls remain available separately. Mouse capture releases while an Android menu is open.</item>
+        <item>Scales mouse camera movement. Lower values allow finer aiming; higher values turn faster. Start near one.</item>
+        <item>Reverses vertical camera movement from a physical mouse.</item>
+        <item>Places overlay information on one line. Turn off for separate, easier-to-read lines. Available in Edit overlay.</item>
+        <item>Visibility of the performance overlay. Lower values show more of the game underneath. Available in Edit overlay.</item>
+        <item>Includes app memory use in the detailed performance overlay. This is not all memory used by the phone.</item>
+        <item>Includes Android\'s heat severity in the detailed overlay. Severity labels are not a temperature in degrees.</item>
+        <item>Size of the performance overlay text. Edit it while viewing the fullscreen preview.</item>
+        <item>Custom overlay position within the usable screen. Drag the sample in Edit overlay or move it with direction buttons.</item>
+        <item>Maximum startup time spent preparing graphics learned on previous runs. A longer limit can reduce later stutters but delays starting. Zero skips this step. New effects can still need preparation during play.</item>
+        <item>Maximum frames allowed ahead of display. Lower values can improve input response; higher values can absorb brief uneven work. This is not an FPS multiplier.</item>
+        <item>Keeps reusable textures longer while memory has room. Can reduce repeated loading; memory pressure still releases them. Uses more RAM while active.</item>
+        <item>Delay before any gameplay or phone layout change. Zero uses the earliest observed context; negative time cannot predict a future game signal. Menus, cutscenes and hidden controls always switch immediately. Larger values keep the old controls longer. Menus and loading respond immediately.</item>
+        <item>Ignores small stick movement near the center to reduce drift. Zero preserves the controller input. Start around 0.05 if your stick drifts. Applies only to physical controllers.</item>
+        <item>Scales physical stick movement. One preserves normal response. Higher values reach maximum movement sooner; lower values allow finer control.</item>
+        <item>One is linear. Above one gives finer control near the center; below one responds more strongly to small movements. Applies to physical sticks.</item>
+        <item>Ignores light physical trigger presses and scales the remaining travel. Increase only if a trigger activates by itself.</item>
+        <item>Reverses horizontal movement of the physical controller\'s right stick.</item>
+        <item>Reverses vertical movement of the physical controller\'s right stick.</item>
+        <item>Physical controller vibration strength. Zero turns it off. Phone vibration has a separate setting. Hardware support varies.</item>
+        <item>For devices without depthClamp only. Ordinary clipping can remove near/far-plane geometry and shadows. This is a visual compromise, not equivalent depth clamping. Off rejects affected pipelines.</item>
+        <item>App CPU use as a share of the available CPU cores, sampled once per second. This is not whole-phone CPU use.</item>
+        <item>GPU utilization when the driver exposes a readable counter. Unavailable means Android blocks it; no estimated value is substituted.</item>
+        <item>Shows the actual internal rendering dimensions and output dimensions, including scaling. Preset names alone do not describe both.</item>
+        <item>Sets output sharpness. Lower values reduce GPU work and memory use; higher values look clearer.</item>
+        <item>Native renders at the output size. FSR 1 renders fewer pixels and upscales them; it mainly helps when the GPU is the limit.</item>
+        <item>Used only with FSR. Quality keeps more detail; Performance uses fewer pixels. Very small render sizes are adjusted to the game\'s minimum.</item>
+        <item>Used only with FSR. Lower values sharpen edges more; higher values give a softer image.</item>
+        <item>Smooths jagged edges. Off costs least; FXAA is light and can soften detail; SMAA is sharper but costs more.</item>
+        <item>Used only with SMAA. Higher quality searches more edges and takes more GPU time.</item>
+        <item>VSync avoids tearing. Turning it off can reduce waiting but may produce tearing or uneven delivery on some devices.</item>
+        <item>Maximum game frame rate. A lower sustainable cap can feel steadier and use less power. Higher caps need more CPU and GPU headroom.</item>
+        <item>Temporarily reduces distant scenery detail when frame delivery falls behind the selected cap, then restores it gradually.</item>
+        <item>Controls how far scenery is drawn. Lower values reduce CPU and GPU work but make distant objects appear later.</item>
+        <item>Resolution of each shadow tile. The full atlas contains several tiles. Higher values sharpen shadows and increase GPU memory and work.</item>
+        <item>Controls how far shadows extend. Longer distances add work and spread the available shadow detail across a larger area.</item>
+        <item>Turns sun shadows on or off. Off reduces work but removes directional shadows.</item>
+        <item>Base size of reflected scenes. Half and Quarter reduce each dimension of the original reflection, saving GPU work and memory with less detail. Higher settings cost more.</item>
+        <item>Resolution of water reflections. Inherit uses the base reflection setting.</item>
+        <item>Resolution of mirror reflections. Inherit uses the base reflection setting.</item>
+        <item>Smooths reflection edges. Off saves work; multisampling uses additional GPU memory and bandwidth.</item>
+        <item>How far reflected scenes reach. Near reduces scene preparation and drawing; longer distances include more objects.</item>
+        <item>How often water reflections refresh. Every two or three frames saves work but moving reflections can step. Off removes the capture.</item>
+        <item>How often environment reflections refresh. Less frequent updates save work but can show delayed movement.</item>
+        <item>Adds blur during movement. Turning it off gives a clearer image and may reduce post-processing work.</item>
+        <item>Prepares upcoming graphics pipelines on the recording thread using a small bounded lookahead. Keeps the exact rendering fallback. Disable when comparing a suspected regression.</item>
+        <item>Prepares graphics pipelines ahead of their draws. Learned pipelines are prepared again on later launches; a new effect may still need first-use compilation.</item>
+        <item>Keeps converted textures on storage to reuse later. Uses storage space and can reduce repeated conversion work. Benefits depend on the device.</item>
+        <item>Swipe follows your right finger. Stick keeps turning while you hold the camera joystick away from its center.</item>
+        <item>Fixed stays in place. Floating starts under your finger. Invisible works like Floating with its graphic hidden.</item>
+        <item>Changes the size of all touch buttons. Individual buttons can also be resized in Edit mobile controls.</item>
+        <item>Changes button visibility without changing their touch areas. Zero makes them invisible; Android Back still opens the game menu.</item>
+        <item>Changes the visible camera joystick in Stick mode. Swipe mode uses the right-side gesture area.</item>
+        <item>Visibility of the camera joystick in Stick mode. Does not change camera sensitivity.</item>
+        <item>Higher values turn the camera farther for the same finger movement. Large values make small aiming adjustments harder.</item>
+        <item>Shows small A, B, X, Y, LB, RB, LT and RT labels beside mobile controls, matching the game\'s prompts.</item>
+        <item>Also shows action names such as Run and Cover. Controller button labels remain available separately.</item>
+        <item>Smooths movement-stick changes. Higher values feel softer but add response delay; zero responds immediately.</item>
+        <item>Moves the complete minimap, route and blips together to the top left, including when touch controls are hidden.</item>
+        <item>Negative moves the minimap up; positive moves it down. Nearby help text follows it and stays readable on screen. Too far up can crop the map.</item>
+        <item>Changes this option for the next launch when marked above.</item>
+        <item>Base game (disc image .iso)</item>
+        <item>Title Update 8</item>
+        <item>The Lost and Damned (optional)</item>
+        <item>The Ballad of Gay Tony (optional)</item>
+        <item>Restart pending</item>
+        <item>Configured graphics and driver apply when you play.</item>
+        <item>Cap</item>
+        <item>Game files found in install/. Open Game files and press Install.</item>
+        <item>Game not installed. Choose the disc image and Title Update 8 in Game files and press Install.</item>
+        <item>Last launch failed:</item>
+        <item>The game crashed - a crash report was saved</item>
+        <item>Please attach it to an issue on GitHub (vaduur/LibertyRecompAndroid), or press Share report to send it from here.</item>
+        <item>Reinstall or add episodes</item>
+        <item>Not selected</item>
+        <item>Checking the disc image...</item>
+        <item>Game installed</item>
+        <item>Install the game</item>
+        <item>GTA IV with Title Update 8 is installed and ready.</item>
+        <item>You need your own USA disc image and Title Update 8 (0.0.8.5).</item>
+        <item>Install episodes</item>
+        <item>Keep the app open. This takes several minutes.</item>
+        <item>Installing...</item>
+        <item>Game files and saves</item>
+        <item>Current location and extraction destination:</item>
+        <item>New installs extract here. Choose a location before installing, or copy the current installation here. Save slots and achievements stay in their existing folder.</item>
+        <item>Picked folders are copied locally for native streaming; they are not used as a live SAF mount. Folder permission is needed only while copying. Keep this screen open until the copy finishes.</item>
+        <item>Use accessible Android/media folder</item>
+        <item>Use accessible game folder?</item>
+        <item>Existing game files are copied and verified first. This needs enough free storage for a second copy. The original remains available.</item>
+        <item>Copy and select</item>
+        <item>Use app data folder</item>
+        <item>Copy an existing game folder here</item>
+        <item>Import a local game copy?</item>
+        <item>Choose the folder containing default.xex, or its parent containing game and optionally dlc. A validated copy replaces those folders here. Any replaced files are kept in folder-import-recovery; other app data stays in place.</item>
+        <item>Choose folder</item>
+        <item>No folder picker available.</item>
+        <item>Game folder ready. Original files were kept.</item>
+        <item>Game folder operation did not finish:</item>
+        <item>Quit the game before managing saves.</item>
+        <item>Manage individual slots</item>
+        <item>Export all saves &amp; achievements</item>
+        <item>Import full backup</item>
+        <item>Restore full backup?</item>
+        <item>Validate and replace included save data, keeping a recovery copy. Older save-only backups preserve achievements.</item>
+        <item>Choose ZIP</item>
+        <item>Reading save slots…</item>
+        <item>No save slots found. Make an in-game save first.</item>
+        <item>Individual save slots</item>
+        <item>Back up this slot</item>
+        <item>Restore this slot from ZIP</item>
+        <item>Delete this slot</item>
+        <item>Delete selected slot?</item>
+        <item>Only this save package and its header are removed. Other slots and achievements are preserved.</item>
+        <item>Selected save removed.</item>
+        <item>Save operation failed:</item>
+        <item>Quit the game and finish the current task first.</item>
+        <item>Updating selected slot…</item>
+        <item>No file picker is available.</item>
+        <item>Preparing the selected game folder…</item>
+        <item>Allow file access</item>
+        <item>To read the game files from anywhere on this device, Liberty Recompiled needs access to all files. Android opens the setting next; enable it and come back. Without it, copy the files into Android/data/ instead.</item>
+        <item>Open setting</item>
+        <item>This file has no path on the device (cloud storage?). Pick it from the device storage or an SD card.</item>
+        <item>Cannot read</item>
+        <item>Check that file access is allowed.</item>
+        <item>An installation is already running.</item>
+        <item>The game is being installed.</item>
+        <item>Open Game files and install the game first.</item>
+        <item>Starting...</item>
+        <item>Open Touch controls from the in-game menu while playing.</item>
+        <item>Quit the game and finish the current task first.</item>
+        <item>Saving game files…</item>
+        <item>Game folder ready. Original files were kept.</item>
+        <item>Achievement catalog:</item>
+        <item>Game folder operation did not finish:</item>
+        <item>Save data</item>
+        <item>Manage individual slots</item>
+        <item>Export all saves &amp; achievements</item>
+        <item>Import full backup</item>
+        <item>Save this slot</item>
+        <item>Restore this slot</item>
+        <item>Delete</item>
+        <item>Details copied.</item>
+        <item>Preparing achievements</item>
+        <item>Preparing achievement metadata...</item>
+        <item>Reading the installed game\'s achievement metadata…</item>
+        <item>Quit the game and finish file operations first.</item>
+        <item>Create one report to share when something goes wrong. Normal Play keeps full logging off. The next game replaces the previous log.</item>
+        <item>Detailed diagnostics includes short graphics and control captures in the in-game menu. Capturing can temporarily slow the game.</item>
+        <item>A launcher crash report is available.</item>
+        <item>No saved report yet.</item>
+        <item>Latest report:</item>
+        <item>recording</item>
+        <item>Use Play with logs first.</item>
+        <item>Delete report?</item>
+        <item>Remove the saved log and captures?</item>
+        <item>Could not delete report:</item>
+        <item>Report deleted.</item>
+        <item>Logs &amp; troubleshooting</item>
+        <item>Use accessible Android/media folder</item>
+        <item>Selected:</item>
+        <item>On foot</item>
+        <item>Car / boat</item>
+        <item>Bike</item>
+        <item>Helicopter</item>
+        <item>Passenger</item>
+        <item>Phone</item>
+        <item>Menus / map</item>
+        <item>Cutscene</item>
+        <item>Xbox controls</item>
+        <item>Full-screen control layout. Drag a control, then use the floating editor panel to resize or hide it.</item>
+        <item>Snap strength. Tap to cycle 25, 50, 75 and 100 percent.</item>
+        <item>Selected:</item>
+        <item>Grid:</item>
+        <item>Snap:</item>
+        <item>Could not save layout:</item>
+        <item>Layout exported.</item>
+        <item>Layout saved.</item>
+        <item>Imported controls merged. Other controls and contexts are preserved. Save layout to apply.</item>
+        <item>Could not open layouts:</item>
+        <item>Could not prepare button icons. Using fallback artwork.</item>
+        <item>Start Input diagnostics from the launcher first.</item>
+        <item>Input capture active for 30 seconds.</item>
+        <item>Shadow capture starts in one second. Keep the issue visible.</item>
+        <item>Capture is unavailable.</item>
+        <item>Report saved. Share the ZIP when reporting the problem.</item>
+        <item>Could not save report:</item>
+        <item>Cannot write report.</item>
+        <item>Could not create a debug log. Check free storage.</item>
+        <item>Could not prepare button icons. Using fallback artwork.</item>
+        <item>Details copied.</item>
+        <item>Cannot open layouts:</item>
+        <item>No file picker available.</item>
+        <item>Cannot write layout.</item>
+        <item>Cannot read layout.</item>
+        <item>Layout is too large.</item>
+        <item>No valid control records found.</item>
+        <item>Drag this header to move the editor panel</item>
+        <item>Collapse or expand editor tools</item>
+        <item>Touch areas &amp; overlaps</item>
+        <item>Full-screen control layout. Drag a control, then use the floating editor panel to resize or hide it.</item>
+        <item>Phone</item>
+        <item>On foot</item>
+        <item>Car / boat</item>
+        <item>Bike</item>
+        <item>Helicopter</item>
+        <item>Passenger</item>
+        <item>Menus / map</item>
+        <item>Cutscene</item>
+        <item>Xbox controls</item>
+        <item>Logs &amp; troubleshooting</item>
+        <item>More actions</item>
+        <item>Active AA:</item>
+        <item>waiting for sample</item>
+        <item> samples</item>
+        <item>Unlock notifications</item>
+        <item>Could not save notification preference.</item>
+        <item>Could not save secret details preference.</item>
+        <item>Unlocked achievement icon</item>
+        <item>Locked achievement icon</item>
+        <item>Enable data-file mods</item>
+        <item>Could not save achievement preference.</item>
+        <item>Allow achievements while using cheats</item>
+        <item>Cheat queued:</item>
+        <item>IV logo</item>
+        <item>Overlay preview. Drag the sample or use direction buttons to position it.</item>
+        <item>Expand overlay tools</item>
+        <item>Health, armour &amp; ammunition</item>
+        <item>Weapons · set one</item>
+        <item>Weapons · set two</item>
+        <item>Clear wanted level</item>
+        <item>Increase wanted level</item>
+        <item>Change weather</item>
+        <item>Spawn Annihilator</item>
+        <item>Spawn NRG 900</item>
+        <item>Spawn FIB Buffalo</item>
+        <item>Spawn Jetmax</item>
+        <item>Spawn Comet</item>
+        <item>Spawn Turismo</item>
+        <item>Spawn Cognoscenti</item>
+        <item>Spawn Super GT</item>
+        <item>Spawn Sanchez</item>
+        <item>Restore health</item>
+        <item>Add armour</item>
+        <item>Repair current vehicle</item>
+        <item>Add $10,000</item>
+        <item>Invincibility on</item>
+        <item>Invincibility off</item>
+        <item>Advance to morning</item>
+        <item>Advance to noon</item>
+        <item>Advance to evening</item>
+        <item>Advance to midnight</item>
+    </string-array>
+    <string-array name="launcher_arabic">
+        <item>مدينة الحرية بانتظارك</item>
+        <item>جي تي إيه: 4</item>
+        <item>جارٍ التحقق من ملفات اللعبة…</item>
+        <item>إجراءات إضافية</item>
+        <item>العب</item>
+        <item>الإعدادات</item>
+        <item>ملفات اللعبة</item>
+        <item>عناصر التحكم باللمس</item>
+        <item>التعريفات</item>
+        <item>الإنجازات</item>
+        <item>إعداد قائمة إنجازات اللعبة المثبّتة</item>
+        <item>عرض الإنجازات</item>
+        <item>تعريف الرسوميات</item>
+        <item>ملفات اللعبة والحفظ</item>
+        <item>يُطبّق عند تشغيل اللعبة في المرة القادمة.</item>
+        <item>استيراد ملف ZIP للتعريف</item>
+        <item>خيارات Turnip المتقدمة</item>
+        <item>التحقق من ملفات اللعبة</item>
+        <item>بيانات الحفظ</item>
+        <item>موقع ملفات اللعبة</item>
+        <item>تعديلات ملفات البيانات</item>
+        <item>البحث في كل الإعدادات</item>
+        <item>تفاصيل الإعداد</item>
+        <item>اختر اسم إعداد أو انتقل إليه لمعرفة وظيفته وتأثيره على الأداء ووقت تطبيقه.</item>
+        <item>لا توجد تغييرات غير محفوظة</item>
+        <item>إعادة ضبط</item>
+        <item>تجاهل</item>
+        <item>حفظ</item>
+        <item>إلغاء</item>
+        <item>تطبيق</item>
+        <item>إغلاق</item>
+        <item>رجوع</item>
+        <item>متابعة التعديل</item>
+        <item>إعدادات غير محفوظة</item>
+        <item>هل تريد حفظ التغييرات قبل المغادرة؟</item>
+        <item>هل تريد حفظ التغييرات قبل فتح السجلات؟</item>
+        <item>الفيديو</item>
+        <item>الرسوميات</item>
+        <item>الأداء</item>
+        <item>وحدة التحكم</item>
+        <item>الطبقة العائمة</item>
+        <item>الصوت</item>
+        <item>دقة الإخراج</item>
+        <item>محسّن الدقة</item>
+        <item>جودة FSR</item>
+        <item>نعومة FSR</item>
+        <item>تنعيم الحواف</item>
+        <item>جودة SMAA</item>
+        <item>المزامنة الرأسية</item>
+        <item>حدّ الإطارات</item>
+        <item>مسافة رسم تكيفية</item>
+        <item>مسافة الرسم</item>
+        <item>تفاصيل الظلال</item>
+        <item>مدى الظلال</item>
+        <item>ظلال الشمس</item>
+        <item>دقة الانعكاس</item>
+        <item>دقة انعكاس الماء</item>
+        <item>دقة انعكاس المرايا</item>
+        <item>تنعيم حواف الانعكاس</item>
+        <item>مسافة الانعكاس</item>
+        <item>تحديثات الماء</item>
+        <item>تحديثات الانعكاسات الأخرى</item>
+        <item>تحبّب الصورة (TLAD)</item>
+        <item>تحبيب الإخراج</item>
+        <item>ضبابية الحركة</item>
+        <item>الإطارات في قائمة الانتظار</item>
+        <item>عمّال تظليل الرسوميات</item>
+        <item>الحد الزمني للتحضير</item>
+        <item>إطالة إعادة استخدام الأنسجة</item>
+        <item>السماح بقص العمق العادي (تجريبي)</item>
+        <item>تحضير خطوط المعالجة</item>
+        <item>استباق خطوط المعالجة</item>
+        <item>ذاكرة تخزين الأنسجة المحوّلة على القرص</item>
+        <item>منطقة خمول العصا اليسرى</item>
+        <item>منطقة خمول العصا اليمنى</item>
+        <item>حساسية العصا اليسرى</item>
+        <item>حساسية العصا اليمنى</item>
+        <item>منحنى استجابة العصا</item>
+        <item>عتبة الزناد</item>
+        <item>عكس المحور الأفقي للعصا اليسرى</item>
+        <item>عكس المحور الرأسي للعصا اليسرى</item>
+        <item>عكس المحور الأفقي للعصا اليمنى</item>
+        <item>عكس المحور الرأسي للعصا اليمنى</item>
+        <item>اهتزاز وحدة التحكم</item>
+        <item>مهلة تبديل تخطيط الهاتف</item>
+        <item>لوحة المفاتيح والفأرة</item>
+        <item>حساسية الفأرة</item>
+        <item>عكس المحور الرأسي للفأرة</item>
+        <item>كاميرا الجيروسكوب</item>
+        <item>حساسية الجيروسكوب</item>
+        <item>تنعيم الجيروسكوب</item>
+        <item>عكس المحور الأفقي للجيروسكوب</item>
+        <item>عكس المحور الرأسي للجيروسكوب</item>
+        <item>اضغط للتصويب والقفل</item>
+        <item>مدة الضغط لقفل التصويب</item>
+        <item>إطار دائري للأزرار</item>
+        <item>تحريك الأزرار</item>
+        <item>اهتزاز الهاتف</item>
+        <item>حركة الكاميرا</item>
+        <item>عصا الحركة</item>
+        <item>حجم الأزرار</item>
+        <item>شفافية الأزرار</item>
+        <item>حجم التحكم بالكاميرا</item>
+        <item>شفافية التحكم بالكاميرا</item>
+        <item>حساسية الكاميرا</item>
+        <item>تسميات أزرار وحدة التحكم</item>
+        <item>أسماء الأفعال</item>
+        <item>تنعيم الحركة</item>
+        <item>موضع الخريطة المصغرة</item>
+        <item>الإزاحة الرأسية للخريطة المصغرة</item>
+        <item>طبقة الأداء</item>
+        <item>موضع الطبقة</item>
+        <item>بعد الطبقة عن الحافة</item>
+        <item>حجم خط الطبقة</item>
+        <item>شفافية الطبقة</item>
+        <item>الموضع الأفقي المخصص</item>
+        <item>الموضع الرأسي المخصص</item>
+        <item>مقياس الذاكرة في الطبقة</item>
+        <item>استخدام المعالج في الطبقة</item>
+        <item>استخدام معالج الرسوميات في الطبقة</item>
+        <item>الدقة الفعلية في الطبقة</item>
+        <item>مقياس الحرارة في الطبقة</item>
+        <item>طبقة مدمجة</item>
+        <item>خفض معدل تحديث الشاشة</item>
+        <item>تقليل حركة القوائم</item>
+        <item>أداء مستدام</item>
+        <item>وضع التوافق</item>
+        <item>تلميحات أداء Android</item>
+        <item>الحماية الحرارية</item>
+        <item>تعزيز معالج الرسوميات</item>
+        <item>الحماية من تقطّع الصوت</item>
+        <item>كتم الصوت</item>
+        <item>صوت بزمن استجابة منخفض</item>
+        <item>الرسم النشط:</item>
+        <item>تعديل الطبقة</item>
+        <item>إعدادات متوازنة</item>
+        <item>اختبار وحدة التحكم</item>
+        <item>إعدادات وحدة التحكم المسبقة</item>
+        <item>استجابة خطية</item>
+        <item>تقليل انحراف العصا</item>
+        <item>استعادة الإعدادات الافتراضية لوحدة التحكم</item>
+        <item>تعديل عناصر تحكم الهاتف</item>
+        <item>إعادة التشغيل</item>
+        <item>النشط:</item>
+        <item>غير مدعوم</item>
+        <item>تشغيل</item>
+        <item>إيقاف</item>
+        <item>بلا حدود</item>
+        <item>نصف الحجم</item>
+        <item>ربع الحجم</item>
+        <item>تخطّي</item>
+        <item>كل إطار</item>
+        <item>ثوانٍ</item>
+        <item>عامل</item>
+        <item>عمّال</item>
+        <item>إطار/ث</item>
+        <item>تفصيلي</item>
+        <item>أعلى اليسار</item>
+        <item>الموضع الأصلي</item>
+        <item>التصويب فقط</item>
+        <item>أثناء اللعب</item>
+        <item>الافتراضي:</item>
+        <item>يُحفظ للتشغيل التالي. يمكنك الخروج بعد الحفظ لتطبيقه.</item>
+        <item>يُطبّق عند الحفظ.</item>
+        <item>العرض النشط:</item>
+        <item>أدخل رقمًا صالحًا.</item>
+        <item>لا توجد إعدادات تطابق هذا البحث.</item>
+        <item>توافق الرسوميات</item>
+        <item>أغلق اللعبة قبل تغيير إعدادات التعريف.</item>
+        <item>اختر تعريف Turnip لتعديل خياراته.</item>
+        <item>سياسة الرسم</item>
+        <item>ذاكرة تظليل التعريف على القرص</item>
+        <item>حد ذاكرة التخزين المؤقت للتعريف</item>
+        <item>تنسيق تخزين الذاكرة المؤقتة</item>
+        <item>تجاوز عدد عمّال الرسوميات</item>
+        <item>الإعداد الافتراضي للمشغّل</item>
+        <item>تلقائي</item>
+        <item>ذاكرة النظام</item>
+        <item>ذاكرة البلاطات</item>
+        <item>الإعداد الافتراضي للتعريف</item>
+        <item>قاعدة بيانات (مضغوطة)</item>
+        <item>ملفات منفردة</item>
+        <item>استخدم إعداد اللعبة</item>
+        <item>تُطبّق على تعريف Turnip المحدد عند التشغيل التالي. ذاكرة تظليل التعريف منفصلة عن ذاكرة خطوط معالجة اللعبة. يمكن للعمّال الإضافيين تحضير المؤثرات معًا، لكنهم يستهلكون مزيدًا من المعالج والحرارة. يترك التنسيق الافتراضي الاختيار للتعريف.</item>
+        <item>إعادة ضبط خيارات التعريف</item>
+        <item>إعادة ضبط خيارات التعريف؟</item>
+        <item>اختيار الإعدادات الافتراضية لهذا التعريف. احفظ لتطبيقها.</item>
+        <item>خيارات تعريف غير محفوظة</item>
+        <item>حُفظت خيارات التعريف للتشغيل التالي.</item>
+        <item>العودة إلى المشغّل</item>
+        <item>استئناف</item>
+        <item>بانتظار عينة من اللعب</item>
+        <item>الجلسة</item>
+        <item>التشخيص</item>
+        <item>نُسخت التفاصيل.</item>
+        <item>اللعبة مثبّتة</item>
+        <item>اللعبة غير مثبّتة.</item>
+        <item>تثبيت</item>
+        <item>جارٍ التثبيت...</item>
+        <item>جارٍ تثبيت اللعبة...</item>
+        <item>أبقِ التطبيق مفتوحًا. قد يستغرق ذلك عدة دقائق.</item>
+        <item>جارٍ التحقق من الملفات المصدر...</item>
+        <item>اللعبة</item>
+        <item>جارٍ التحقق من التثبيت...</item>
+        <item>إعادة التثبيت أو إضافة حلقات</item>
+        <item>لم يتم الاختيار</item>
+        <item>اختيار ملف...</item>
+        <item>مسح</item>
+        <item>تثبيت الحلقات</item>
+        <item>تعطّلت اللعبة - حُفظ تقرير الأعطال</item>
+        <item>مشاركة التقرير</item>
+        <item>إخفاء</item>
+        <item>السجلات</item>
+        <item>نسخ التفاصيل</item>
+        <item>العب مع السجلات</item>
+        <item>العب مع التشخيص التفصيلي</item>
+        <item>حذف التقرير</item>
+        <item>حُذف التقرير.</item>
+        <item>تعذّرت قراءة الإعدادات:</item>
+        <item>حُفظت الإعدادات.</item>
+        <item>أغلق اللعبة قبل تغيير تعديلات ملفات البيانات.</item>
+        <item>اختبار الإدخال</item>
+        <item>التقاط الرسوميات</item>
+        <item>التقاط الظلال</item>
+        <item>تفاصيل الجلسة</item>
+        <item>لا توجد وحدة تحكم متصلة</item>
+        <item>الرسوميات:</item>
+        <item>جارٍ تحضير الرسوميات</item>
+        <item>جاهز</item>
+        <item>ما زالت هناك مهام</item>
+        <item>انتهت مهلة التحضير</item>
+        <item>تم تخطي انتظار بدء التشغيل</item>
+        <item>تخطّي</item>
+        <item>السياق</item>
+        <item>اختيار عنصر تحكم</item>
+        <item>تحكم</item>
+        <item>ترتيب</item>
+        <item>تخطيط</item>
+        <item>حفظ التخطيط</item>
+        <item>مخفي أثناء اللعب</item>
+        <item>شبكة</item>
+        <item>محاذاة</item>
+        <item>أدلة</item>
+        <item>تراجع</item>
+        <item>إعادة</item>
+        <item>تصدير التخطيط</item>
+        <item>استيراد التخطيط</item>
+        <item>الموضع والمظهر</item>
+        <item>إزاحة أفقية</item>
+        <item>إزاحة رأسية</item>
+        <item>المقياس</item>
+        <item>الشفافية (0–1)</item>
+        <item>عنصر التحكم المحدد</item>
+    </string-array>
 </resources>

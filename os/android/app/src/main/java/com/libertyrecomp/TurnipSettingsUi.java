@@ -10,11 +10,11 @@ final class TurnipSettingsUi {
  static Map<String,String> environment(File data)throws IOException{return environment(data,selected(data));}
  static Map<String,String> environment(File data,String mode)throws IOException{DriverState.migrateLegacy(data,mode);Map<String,String> v=DriverState.options(data,mode),out=new LinkedHashMap<>();String rendering=v.getOrDefault("rendering","launcher");if(rendering.equals("auto"))out.put("TU_DEBUG","");if(rendering.equals("sysmem")||rendering.equals("gmem"))out.put("TU_DEBUG",rendering);if(Arrays.asList("true","false").contains(v.get("disk_cache")))out.put("MESA_SHADER_CACHE_DISABLE",Boolean.toString(!Boolean.parseBoolean(v.get("disk_cache"))));if(Arrays.asList("128M","256M","512M","1G","2G").contains(v.get("cache_size")))out.put("MESA_SHADER_CACHE_MAX_SIZE",v.get("cache_size"));String layout=v.getOrDefault("cache_layout","default");if(layout.equals("database")||layout.equals("files")){out.put("MESA_DISK_CACHE_SINGLE_FILE","false");out.put("MESA_DISK_CACHE_DATABASE",Boolean.toString(layout.equals("database")));out.put("MESA_DISK_CACHE_MULTI_FILE",Boolean.toString(layout.equals("files")));}return out;}
  static void show(Activity a,File data,boolean playing){
-  if(playing){Toast.makeText(a,"Quit the game before changing driver settings.",Toast.LENGTH_LONG).show();return;}
+  if(playing){UiText.toast(a,"Quit the game before changing driver settings.",Toast.LENGTH_LONG);return;}
   final String mode=selected(data);
-  if(!DriverBridge.isTurnip(data,mode)){Toast.makeText(a,"Select a Turnip driver to edit its options.",Toast.LENGTH_LONG).show();return;}
+  if(!DriverBridge.isTurnip(data,mode)){UiText.toast(a,"Select a Turnip driver to edit its options.",Toast.LENGTH_LONG);return;}
   final Map<String,String> draft;
-  try{draft=new LinkedHashMap<>(values(data));}catch(IOException e){Toast.makeText(a,e.getMessage(),Toast.LENGTH_LONG).show();return;}
+  try{draft=new LinkedHashMap<>(values(data));}catch(IOException e){UiText.toast(a,e.getMessage(),Toast.LENGTH_LONG);return;}
   String[] keys={"rendering","disk_cache","cache_size","cache_layout","workers"};
   String[] labels={"Rendering policy","Driver disk shader cache","Driver cache limit","Cache storage layout","Graphics workers override"};
   String[] defaults={"launcher","true","256M","default","game"};
@@ -33,7 +33,7 @@ final class TurnipSettingsUi {
   }
   ModernUi.action(a,body,"Reset driver options",()->ModernUi.builder(a).setTitle("Reset driver options?").setMessage("Select defaults for this driver. Save to apply.").setNegativeButton("Cancel",null).setPositiveButton("Reset",(d,w)->{for(int i=0;i<keys.length;i++)draft.put(keys[i],defaults[i]);refresh.run();}).show());
   refresh.run();
-  java.util.function.BooleanSupplier save=()->{try{DriverState.saveOptions(data,mode,draft);original.clear();original.putAll(draft);return true;}catch(IOException e){Toast.makeText(a,e.getMessage(),Toast.LENGTH_LONG).show();return false;}};
+  java.util.function.BooleanSupplier save=()->{try{DriverState.saveOptions(data,mode,draft);original.clear();original.putAll(draft);return true;}catch(IOException e){UiText.toast(a,e.getMessage(),Toast.LENGTH_LONG);return false;}};
   AlertDialog[] dialog={null};
   java.util.function.BooleanSupplier close=()->{
    if(original.equals(draft))return true;
@@ -42,7 +42,7 @@ final class TurnipSettingsUi {
     .setNegativeButton("Discard",(d,w)->dialog[0].dismiss()).setNeutralButton("Keep editing",null).show();return false;
   };
   ScrollView scroll=new ScrollView(a);scroll.addView(body);
-  dialog[0]=ModernUi.screen(a,"Advanced Turnip",scroll,"Save",()->{if(save.getAsBoolean())Toast.makeText(a,"Driver options saved for next launch.",Toast.LENGTH_SHORT).show();},close);dialog[0].show();
+  dialog[0]=ModernUi.screen(a,"Advanced Turnip",scroll,"Save",()->{if(save.getAsBoolean())UiText.toast(a,"Driver options saved for next launch.",Toast.LENGTH_SHORT);},close);dialog[0].show();
  }
  private TurnipSettingsUi(){}
 }

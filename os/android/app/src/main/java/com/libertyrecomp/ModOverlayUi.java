@@ -26,12 +26,12 @@ final class ModOverlayUi {
         }
     }
     static void show(Activity a,File data,boolean playing){
-        if(playing){Toast.makeText(a,"Quit the game before changing data-file mods.",Toast.LENGTH_LONG).show();return;}
+        if(playing){UiText.toast(a,"Quit the game before changing data-file mods.",Toast.LENGTH_LONG);return;}
         File installation=Installer.installRoot(data),root=new File(installation,"mods");
         LinearLayout body=new LinearLayout(a);body.setOrientation(LinearLayout.VERTICAL);
         body.addView(ModernUi.text(a,"Enable compatible Xbox 360 data mods, then save and start the game. Higher priority wins when files overlap.",14,ModernUi.TEXT));
         ModernUi.action(a,body,"How to add a mod",()->ModernUi.dialog(a,"Add a data mod",ModernUi.text(a,"Create one folder per mod:\nmods/MyMod/game/common/data/handling.dat\n\nIf a download contains common/data/, move that tree under game/. If it already contains game/ or update/, keep that folder directly inside MyMod (avoid MyMod/MyMod/).\n\nKeep the original Xbox 360 file paths inside game/ or update/. PC FusionFix/ASI plugins, scripts and texture/model archives do not work here. Complete TLAD/TBoGT episode data belongs in the launcher’s Reinstall or add episodes installer, rather than the mods folder.\n\nMods folder: "+root,13,ModernUi.TEXT)).show());
-        CheckBox global=new CheckBox(a);global.setText("Enable data-file mods");global.setTextColor(ModernUi.TEXT);
+        CheckBox global=new CheckBox(a);global.setText(UiText.translate(a,"Enable data-file mods"));global.setTextColor(ModernUi.TEXT);
         try{global.setChecked("true".equals(MobileConfig.read(MobileConfig.file(data)).get("data_file_mods")));}catch(IOException ignored){}
         body.addView(global);
         TextView scanning=ModernUi.text(a,"Scanning mod folders…",13,ModernUi.MUTED);body.addView(scanning);
@@ -107,7 +107,7 @@ final class ModOverlayUi {
                             saving[0]=false;dirty[0]=failures.length()!=0;
                             if(dialog.isShowing()&&failures.length()==0)dialog.dismiss();else{save.setEnabled(true);global.setEnabled(true);for(Row row:views){row.enabled.setEnabled(row.mod.admitted());row.priority.setEnabled(!Files.isSymbolicLink(row.mod.folder.toPath()));}}
                             String message=failures.length()==0?"Mod settings saved for next launch.":"Some settings could not be saved:\n"+failures;
-                            Toast.makeText(a,message,Toast.LENGTH_LONG).show();
+                            UiText.toast(a,message,Toast.LENGTH_LONG);
                         });
                     },"xhyn-mod-save").start();
                 });

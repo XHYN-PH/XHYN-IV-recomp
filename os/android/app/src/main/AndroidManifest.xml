@@ -35,6 +35,7 @@
         android:largeHeap="true"
         android:hardwareAccelerated="true"
         android:extractNativeLibs="true"
+        android:supportsRtl="true"
         android:requestLegacyExternalStorage="true">
 
         <!-- Lets `adb shell simpleperf` sample this process. -->

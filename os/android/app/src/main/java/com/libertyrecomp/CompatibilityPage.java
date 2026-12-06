@@ -41,7 +41,7 @@ final class CompatibilityPage {
         File launch=new File(data,"last_launch.txt");
         if(launch.isFile())try{text.append("\nLast launch report\n").append(new String(Files.readAllBytes(launch.toPath()),java.nio.charset.StandardCharsets.UTF_8));}
         catch(IOException ignored){text.append("\nCould not read last launch report.");}
-        TextView view=new TextView(a);view.setText(text);int pad=Math.round(18*a.getResources().getDisplayMetrics().density);view.setPadding(pad,pad,pad,pad);view.setTextIsSelectable(true);
+        TextView view=new TextView(a);view.setText(UiText.translate(a,text.toString()));int pad=Math.round(18*a.getResources().getDisplayMetrics().density);view.setPadding(pad,pad,pad,pad);view.setTextIsSelectable(true);
         ScrollView scroll=new ScrollView(a);scroll.addView(view);
         return ModernUi.builder(a).setTitle("Graphics compatibility").setView(scroll).setPositiveButton("Close",null).show();
     }
