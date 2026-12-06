@@ -2,7 +2,7 @@
   <img src="os/android/app/src/main/res/drawable-nodpi/launcher_iv.png" width="260" alt="XHYN IV logo">
 </p>
 
-<h1 align="center">XHYN IV</h1>
+<h1 align="center">Nova IV</h1>
 
 <p align="center">Grand Theft Auto IV for Android.</p>
 
