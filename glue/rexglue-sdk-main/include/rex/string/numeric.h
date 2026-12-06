@@ -11,10 +11,14 @@
 #pragma once
 
 #include <charconv>
+#include <cerrno>
+#include <cctype>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <string_view>
+#include <type_traits>
 
 #include <fmt/format.h>
 
@@ -69,6 +73,32 @@ inline T make_negative(T value) {
     value = -value;
   }
   return value;
+}
+
+// Parse floating-point text using the C library. Android's libc++ versions may
+// not provide the floating-point overloads of std::from_chars.
+template <typename T>
+inline bool parse_floating_point(const char* first, const char* last, T& value,
+                                 const char*& parsed_to) {
+  if (first == last || std::isspace(static_cast<unsigned char>(*first))) {
+    return false;
+  }
+
+  const std::string input(first, last);
+  char* end = nullptr;
+  errno = 0;
+  if constexpr (std::is_same_v<T, float>) {
+    value = std::strtof(input.c_str(), &end);
+  } else {
+    static_assert(std::is_same_v<T, double>);
+    value = std::strtod(input.c_str(), &end);
+  }
+  if (end == input.c_str() || errno == ERANGE) {
+    return false;
+  }
+
+  parsed_to = first + (end - input.c_str());
+  return true;
 }
 
 // integral_from_string
@@ -133,10 +163,9 @@ inline T fpfs(const std::string_view value, bool force_hex) {
     }
     std::memcpy(&result, &pun, sizeof(PUN));
   } else {
-    auto [p, error] = std::from_chars(range.data(), range.data() + range.size(), result,
-                                      std::chars_format::general);
-    // TODO(gibbed): do something more with errors?
-    if (error != std::errc()) {
+    const char* parsed_to = nullptr;
+    if (!parse_floating_point(range.data(), range.data() + range.size(), result, parsed_to) ||
+        parsed_to != range.data() + range.size()) {
       assert_always();
       return T();
     }
@@ -253,12 +282,12 @@ inline vec128_t from_string<vec128_t>(const std::string_view value, bool force_h
         assert_always();
         return vec128_t();
       }
-      auto result = std::from_chars(p, end, v.f32[i], std::chars_format::general);
-      if (result.ec != std::errc()) {
+      const char* parsed_to = nullptr;
+      if (!detail::parse_floating_point(p, end, v.f32[i], parsed_to)) {
         assert_always();
         return vec128_t();
       }
-      p = result.ptr;
+      p = parsed_to;
     }
   }
   return v;
