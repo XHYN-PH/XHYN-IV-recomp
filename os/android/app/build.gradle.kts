@@ -23,7 +23,7 @@ android {
     ndkVersion  = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "com.xhyn.ivrecomp"
+        applicationId = "com.enovex.gtaiv"
         // 28: ASharedMemory (26) for guest memory and AAudio (27) for audio.
         minSdk        = 29
         targetSdk     = 35
