@@ -47,10 +47,10 @@ jobs:
         run: python3 tools/setup_repo.py --jobs 4
 
       - name: Build Android Vulkan driver proxy
-        run: bash os/android/scripts/build_driver_proxy.sh
+        run: ANDROID_NDK="$ANDROID_HOME/ndk/29.0.14206865" bash os/android/scripts/build_driver_proxy.sh
 
       - name: Build Android native libraries and resources
-        run: STRIP=1 bash os/android/scripts/build_native.sh 2
+        run: ANDROID_NDK="$ANDROID_HOME/ndk/29.0.14206865" STRIP=1 bash os/android/scripts/build_native.sh 2
 
       - name: Package debug APK
         run: bash os/android/scripts/build_apk.sh debug
