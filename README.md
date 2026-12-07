@@ -1,112 +1,114 @@
+<div dir="rtl">
+
 <p align="center">
-  <img src="os/android/app/src/main/res/drawable-nodpi/launcher_iv.png" width="260" alt="XHYN IV logo">
+  <img src="os/android/app/src/main/res/drawable-nodpi/launcher_iv.png" width="260" alt="شعار XHYN IV">
 </p>
 
 <h1 align="center">Nova IV</h1>
 
-<p align="center">Grand Theft Auto IV for Android.</p>
+<p align="center">لعبة Grand Theft Auto IV على أندرويد.</p>
 
 <p align="center">
-  <a href="https://github.com/XHYN-PH/XHYN-IV-recomp/releases/download/0.5.9.3-xhyn-r2-test12/XHYN-IV-0.5.9.3-xhyn-r2-test12.apk"><strong>Download APK</strong></a> ·
-  <a href="https://github.com/XHYN-PH/XHYN-IV-recomp/releases/tag/0.5.9.3-xhyn-r2-test12">What's new</a> ·
-  <a href="https://t.me/xhynports">Telegram</a> ·
-  <a href="https://youtube.com/@xhyn_ph">YouTube</a>
+  <a href="https://github.com/XHYN-PH/XHYN-IV-recomp/releases/download/0.5.9.3-xhyn-r2-test12/XHYN-IV-0.5.9.3-xhyn-r2-test12.apk"><strong>تحميل APK</strong></a> ·
+  <a href="https://github.com/XHYN-PH/XHYN-IV-recomp/releases/tag/0.5.9.3-xhyn-r2-test12">الجديد في هذا الإصدار</a>
 </p>
 
-**Current version: Test12 — 0.5.9.3-xhyn-r2-test12.** This is a testing release. Performance still needs work, and improvements will continue through future updates.
+**الإصدار الحالي: Test12 — 0.5.9.3-xhyn-r2-test12.** هذا إصدار تجريبي. الأداء ما زال يحتاج إلى تحسين، وستستمر التحسينات في التحديثات القادمة.
 
-**Bring your own Xbox 360 GTA IV USA disc image and Title Update 8 (0.0.8.5).** Game files and the update are not included.
+**عليك توفير نسخة قرص Xbox 360 من GTA IV (النسخة الأمريكية USA) وملف Title Update 8 (الإصدار 0.0.8.5).** ملفات اللعبة والتحديث غير مرفقة.
 
-## How this fork differs from the original
+## الفرق بين هذا الفورك والمشروع الأصلي
 
-XHYN IV is based on [vaduur's LibertyRecompAndroid](https://github.com/vaduur/LibertyRecompAndroid), which brings [Liberty Recompiled](https://github.com/OZORDI/LibertyRecomp) to Android. The original already provides the Android game runtime, installation, touch/controller input, driver import, and performance work.
+XHYN IV مبني على [LibertyRecompAndroid من vaduur](https://github.com/vaduur/LibertyRecompAndroid)، الذي ينقل [Liberty Recompiled](https://github.com/OZORDI/LibertyRecomp) إلى أندرويد. يوفّر المشروع الأصلي بالفعل بيئة تشغيل اللعبة على أندرويد، والتثبيت، ودعم اللمس ووحدات التحكم، واستيراد التعريفات، وتحسينات الأداء.
 
-This fork focuses on making more of the experience adjustable from your phone:
+يركّز هذا الفورك على جعل المزيد من التجربة قابلًا للتعديل من هاتفك مباشرة:
 
-- Redesigned launcher and in-game menus, explained settings, and controller navigation.
-- Separate editable mobile/Xbox layouts, gyro options, controller tuning, and a fullscreen FPS-overlay editor.
-- More bundled driver choices, including ESMERINGHOY, plus graphics and heat-management options.
-- Save backups, individual save-slot tools, achievement/cheat menus, and a data-file mod manager.
-- One shareable problem report, with optional detailed captures.
+- مشغّل وقوائم داخل اللعبة بتصميم جديد، مع شرح للإعدادات ودعم التنقل بوحدة التحكم.
+- تخطيطات منفصلة قابلة للتعديل للمس وXbox، وخيارات الجيروسكوب، وضبط وحدة التحكم، ومحرّر ملء الشاشة لطبقة عرض FPS.
+- خيارات تعريفات (drivers) مضمّنة أكثر، منها ESMERINGHOY، إضافةً إلى خيارات الرسوميات وتخفيف الحرارة.
+- نسخ احتياطي للحفظ، وأدوات لكل خانة حفظ على حدة، وقوائم الإنجازات والشيفرات، ومدير لتعديلات ملفات البيانات.
+- تقرير واحد قابل للمشاركة عند حدوث مشكلة، مع تسجيلات تفصيلية اختيارية.
 
-**More options do not guarantee higher FPS or lower heat.** Device and driver compatibility still vary. The two apps keep separate saves and settings.
+**زيادة الخيارات لا تضمن FPS أعلى أو حرارة أقل.** يختلف التوافق بحسب الجهاز والتعريف. ولكل من التطبيقين حفظه وإعداداته المنفصلة.
 
-[Compare both versions and understand the choices](docs/FORK-DIFFERENCES.md).
+[قارن بين النسختين وافهم الخيارات](docs/FORK-DIFFERENCES.md).
 
-## Get started
+## ابدأ من هنا
 
-1. [Download the APK](https://github.com/XHYN-PH/XHYN-IV-recomp/releases/download/0.5.9.3-xhyn-r2-test12/XHYN-IV-0.5.9.3-xhyn-r2-test12.apk) and install it on your phone.
-2. Open **Game files**, choose your GTA IV disc image and Title Update 8, then press **Install**.
-3. Wait for installation to finish, return to the main menu, and press **Play**.
+1. [حمّل APK](https://github.com/XHYN-PH/XHYN-IV-recomp/releases/download/0.5.9.3-xhyn-r2-test12/XHYN-IV-0.5.9.3-xhyn-r2-test12.apk) وثبّته على هاتفك.
+2. افتح **ملفات اللعبة**، واختر نسخة قرص GTA IV وملف Title Update 8، ثم اضغط **تثبيت**.
+3. انتظر حتى ينتهي التثبيت، وارجع إلى القائمة الرئيسية، ثم اضغط **العب**.
 
-Updating? Install over your existing XHYN IV app. Back up your saves first; uninstalling removes app data.
+هل تحدّث؟ ثبّت النسخة الجديدة فوق تطبيق XHYN IV الموجود. خذ نسخة احتياطية من حفظاتك أولًا، فحذف التطبيق يحذف بياناته.
 
-Need more help? Read the [installation guide](docs/android/INSTALL.md) or [troubleshooting guide](docs/android/TROUBLESHOOTING.md).
+تحتاج مساعدة أكثر؟ اقرأ [دليل التثبيت](docs/android/INSTALL.md) أو [دليل حل المشكلات](docs/android/TROUBLESHOOTING.md).
 
-You can adjust physical controllers in **Settings → Controller**, and position the performance display in **Settings → Overlay → Edit overlay**.
+يمكنك ضبط وحدات التحكم الفعلية من **الإعدادات ← وحدة التحكم**، وتحديد موضع عرض الأداء من **الإعدادات ← الطبقة العائمة ← تعديل الطبقة**.
 
-## What you need
+## ما تحتاجه
 
-| Item | Requirement |
+| العنصر | المتطلبات |
 | --- | --- |
-| Phone | Android 10 or newer, with a 64-bit ARM processor |
-| Graphics | Vulkan 1.2 support; compatibility varies by GPU and driver |
-| Memory | 8 GB RAM recommended |
-| Free space | Around 15 GB during installation |
-| Game files | Xbox 360 GTA IV USA disc image and Title Update 8, version 0.0.8.5 |
+| الهاتف | أندرويد 10 أو أحدث، ومعالج ARM بنظام 64 بت |
+| الرسوميات | دعم Vulkan 1.2؛ يختلف التوافق بحسب معالج الرسوميات والتعريف |
+| الذاكرة | يُنصح بذاكرة RAM بسعة 8 جيجابايت |
+| المساحة الفارغة | حوالي 15 جيجابايت أثناء التثبيت |
+| ملفات اللعبة | نسخة قرص Xbox 360 من GTA IV (USA) وTitle Update 8، الإصدار 0.0.8.5 |
 
-Performance depends on your phone, temperature, graphics settings, and driver.
+يعتمد الأداء على هاتفك ودرجة حرارته وإعدادات الرسوميات والتعريف.
 
-## Features
+## المميزات
 
-- Customizable mobile and Xbox touch layouts, plus physical controller support.
-- Gyro camera controls, adjustable sensitivity, button opacity, and phone vibration.
-- In-game menu with quick access to controls, settings, achievements, and cheats.
-- Graphics and FPS options, a movable minimap, and an adjustable performance overlay.
-- Save backups, individual save-slot management, and compatible [data-file mods](docs/MOD_SUPPORT.md).
-- Built-in driver choices, including **ESMERINGHOY** for compatible Adreno 7xx/8xx devices, plus driver import.
+- تخطيطات لمس قابلة للتخصيص للموبايل وXbox، مع دعم وحدات التحكم الفعلية.
+- التحكم بالكاميرا بالجيروسكوب، وحساسية قابلة للضبط، وشفافية الأزرار، واهتزاز الهاتف.
+- قائمة داخل اللعبة للوصول السريع إلى التحكم والإعدادات والإنجازات والشيفرات.
+- خيارات الرسوميات وFPS، وخريطة مصغّرة قابلة للتحريك، وطبقة أداء قابلة للضبط.
+- نسخ احتياطي للحفظ، وإدارة كل خانة حفظ على حدة، و[تعديلات ملفات البيانات](docs/MOD_SUPPORT.md) المتوافقة.
+- تعريفات مضمّنة، منها **ESMERINGHOY** لأجهزة Adreno 7xx/8xx المتوافقة، مع إمكانية استيراد تعريف.
 
-See the [release notes](https://github.com/XHYN-PH/XHYN-IV-recomp/releases/tag/0.5.9.3-xhyn-r2-test12) for the full list of changes.
+اطّلع على [ملاحظات الإصدار](https://github.com/XHYN-PH/XHYN-IV-recomp/releases/tag/0.5.9.3-xhyn-r2-test12) للقائمة الكاملة بالتغييرات.
 
-## Find your settings
+## أين أجد إعداداتي؟
 
-| What you want to change | Where to go |
+| ما تريد تغييره | أين تجده |
 | --- | --- |
-| Button positions, size, or opacity | **Touch controls** on the main menu |
-| Resolution and anti-aliasing | **Settings → Video** |
-| Shadows and reflections | **Settings → Graphics** |
-| FPS limit and performance options | **Settings → Performance** |
-| FPS display and overlay position | **Settings → Overlay → Edit overlay** |
-| Physical controller tuning and test | **Settings → Controller** |
-| Graphics driver | **Drivers** on the main menu, before starting the game |
-| Back up or restore saves | **Game files → Save data** |
+| مواضع الأزرار أو حجمها أو شفافيتها | **عناصر التحكم باللمس** في القائمة الرئيسية |
+| الدقة وتنعيم الحواف | **الإعدادات ← الفيديو** |
+| الظلال والانعكاسات | **الإعدادات ← الرسوميات** |
+| حد FPS وخيارات الأداء | **الإعدادات ← الأداء** |
+| عرض FPS وموضع الطبقة | **الإعدادات ← الطبقة العائمة ← تعديل الطبقة** |
+| ضبط وحدة التحكم الفعلية واختبارها | **الإعدادات ← وحدة التحكم** |
+| تعريف الرسوميات | **التعريفات** في القائمة الرئيسية، قبل بدء اللعبة |
+| نسخ الحفظ احتياطيًا أو استعادته | **ملفات اللعبة ← بيانات الحفظ** |
 
-Save your changes before leaving. Some settings take effect after restarting the game.
+احفظ تغييراتك قبل الخروج. بعض الإعدادات لا تُطبَّق إلا بعد إعادة تشغيل اللعبة.
 
-For drivers, start with **Automatic**. If a selected driver causes problems, try **System**. Use drivers intended for your phone's GPU; experimental options may not work on every device.
+بالنسبة للتعريفات، ابدأ بخيار **تلقائي**. وإذا سبّب التعريف المختار مشاكل فجرّب **النظام**. استخدم تعريفات مخصصة لمعالج الرسوميات في هاتفك؛ فقد لا تعمل الخيارات التجريبية على كل الأجهزة.
 
-## Having a problem?
+## هل تواجه مشكلة؟
 
-Check [troubleshooting](docs/android/TROUBLESHOOTING.md) first. To send a report:
+راجع [حل المشكلات](docs/android/TROUBLESHOOTING.md) أولًا. ولإرسال تقرير:
 
-1. Open the **three dots beside Play**, or **Settings → Logs**.
-2. Choose **Play with logs** and reproduce the problem.
-3. Return to the launcher, choose **Share report**, and send the ZIP in [Telegram](https://t.me/xhynports).
+1. افتح **النقاط الثلاث بجانب العب**، أو **الإعدادات ← السجلات**.
+2. اختر **العب مع السجلات** وأعد إنتاج المشكلة.
+3. ارجع إلى المشغّل، واختر **مشاركة التقرير**، وأرسل ملف ZIP إلى المطوّر.
 
-Include your phone model, Android version, selected driver, and what happened. Screenshots or a short video help with visual issues. If Play will not open, share any available launcher report from **Logs**.
+اذكر طراز هاتفك، وإصدار أندرويد، والتعريف المختار، وما الذي حدث. تساعد لقطات الشاشة أو فيديو قصير في المشاكل المرئية. وإذا لم يفتح زر العب، فشارك أي تقرير متاح للمشغّل من **السجلات**.
 
-**Share the report before starting another game session: previous full logs are cleared automatically.** Normal **Play** has logging off.
+**شارك التقرير قبل بدء جلسة لعب أخرى: تُحذف السجلات الكاملة السابقة تلقائيًا.** التشغيل العادي بزر **العب** يكون فيه التسجيل متوقفًا.
 
-**No logs = no improvements.**
+**بدون سجلات = بدون تحسينات.**
 
-## Credits
+## الشكر والتقدير
 
-- [vaduur/LibertyRecompAndroid](https://github.com/vaduur/LibertyRecompAndroid) for the Android base.
-- [OZORDI/LibertyRecomp](https://github.com/OZORDI/LibertyRecomp) and [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) for the underlying project and runtime.
-- [prollynotzjay/LibertyRecompAndroidMaliVer](https://github.com/prollynotzjay/LibertyRecompAndroidMaliVer) for the adapted mobile touch layout and icons. See [touch artwork credits](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/app/src/main/assets/TOUCH-NOTICE.txt).
-- SDL, Mesa, libadrenotools, and other upstream contributors. See [driver sources and licenses](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/native/DRIVERS.md).
-- **XHYN-PH** for this fork's Android refinements, interface, and releases.
+- [vaduur/LibertyRecompAndroid](https://github.com/vaduur/LibertyRecompAndroid) للأساس الخاص بأندرويد.
+- [OZORDI/LibertyRecomp](https://github.com/OZORDI/LibertyRecomp) و[ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) للمشروع الأساسي وبيئة التشغيل.
+- [prollynotzjay/LibertyRecompAndroidMaliVer](https://github.com/prollynotzjay/LibertyRecompAndroidMaliVer) لتخطيط اللمس والأيقونات المقتبسة. اطّلع على [حقوق رسومات اللمس](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/app/src/main/assets/TOUCH-NOTICE.txt).
+- SDL وMesa وlibadrenotools وبقية المساهمين في المشاريع الأصلية. اطّلع على [مصادر التعريفات وتراخيصها](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/native/DRIVERS.md).
+- **XHYN-PH** لتحسينات هذا الفورك على أندرويد وواجهته وإصداراته.
 
-[Source code](https://github.com/XHYN-PH/XHYN-IV-recomp/tree/xhyn/r2-test12) · [Original project README](README_UPSTREAM.md) · [Artwork notices](docs/android/ARTWORK.md)
+[الشيفرة المصدرية](https://github.com/XHYN-PH/XHYN-IV-recomp/tree/xhyn/r2-test12) · [README المشروع الأصلي](README_UPSTREAM.md) · [إشعارات الرسومات](docs/android/ARTWORK.md)
 
-Source is distributed under [GNU GPL v3](COPYING). Third-party components keep their own licenses and credits. Artwork and trademarks belong to their respective owners. This unofficial project is not affiliated with Rockstar Games or Take-Two Interactive.
+الشيفرة المصدرية موزّعة بموجب [رخصة GNU GPL الإصدار 3](COPYING). وتحتفظ المكوّنات الخارجية بتراخيصها وحقوقها. الرسومات والعلامات التجارية مملوكة لأصحابها. هذا المشروع غير رسمي وغير تابع لشركتي Rockstar Games أو Take-Two Interactive.
+
+</div>
